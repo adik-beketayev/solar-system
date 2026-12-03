@@ -7,6 +7,35 @@ frontend applications through an animated solar system.
 
 [🚀 Launch Solar System](https://solar-system-ten-beige-59.vercel.app/)
 
+## 📸 Project Showcase
+
+### Welcome Screen
+![Welcome Screen](screenshots/welcome.png)
+
+### Interactive 3D Solar System
+![Solar System](screenshots/solar-system.png)
+
+### E-commerce Platform — Mercury
+![E-commerce](screenshots/mercury.png)
+
+### Analytics Dashboard — Mars
+![Analytics Dashboard](screenshots/mars.png)
+
+### Music Player — Neptune
+![Music Player](screenshots/neptune.png)
+
+## 🌍 Multilingual Support
+
+The project supports three languages:
+
+- 🇬🇧 English (default)
+- 🇷🇺 Russian
+- 🇰🇿 Kazakh
+
+Users can switch languages at any time.
+Language preferences are saved automatically.
+
+
 ## 🪐 Explore the Planets
 
 | Planet | Application |
