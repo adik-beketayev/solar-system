@@ -1,55 +1,82 @@
-# Solar System — 8 IT Projects
+# 🌌 Solar System — 8 IT Projects
 
-An interactive 3D portfolio concept that connects eight frontend application demos through an animated solar system. Select a planet to explore a different interface.
+An interactive 3D portfolio project that connects eight
+frontend applications through an animated solar system.
 
-## Projects
+## 🌐 Live Demo
 
-| Planet | Demo |
-| --- | --- |
-| Mercury | E-commerce store |
-| Venus | Online courses |
-| Earth | Streaming service |
-| Mars | Analytics dashboard |
-| Jupiter | Social network |
-| Saturn | IT company website |
-| Uranus | Weather app |
-| Neptune | Music player |
+[🚀 Launch Solar System](https://solar-system-ten-beige-59.vercel.app/)
 
-## Technology stack
+## 🪐 Explore the Planets
 
-React, TypeScript, Vite, Three.js, React Three Fiber, Drei, Framer Motion, React Router, Zustand, Recharts and CSS.
+| Planet | Application |
+|---|---|
+| Mercury | E-commerce Store |
+| Venus | Online Learning Platform |
+| Earth | Streaming Service |
+| Mars | Analytics Dashboard |
+| Jupiter | Social Network |
+| Saturn | IT Company Website |
+| Uranus | Weather Application |
+| Neptune | Music Player |
 
-## Highlights
+## ✨ Features
 
-- Interactive 3D navigation and animated transitions
-- Lazy-loaded routes for the eight demos
-- Shared state management with Zustand and browser persistence for selected features
-- Loading and error boundary components
+- Interactive 3D solar system
+- Animated planetary navigation
+- Eight frontend application demos
+- Smooth page transitions
+- Single Page Application architecture
+- Centralized state management
+- Interactive charts and dashboards
 
-## Run locally
+## 🛠️ Technology Stack
 
-Use Node.js 22.12 or later in the 22.x series (or a compatible newer version) and npm.
+- React
+- TypeScript
+- Three.js
+- React Three Fiber
+- Framer Motion
+- Zustand
+- React Router
+- Recharts
+- Vite
+- CSS3
 
-```bash
-npm ci
-npm run dev
-```
+## 💻 Getting Started
 
-To create and inspect a production build:
+Install dependencies:
 
-```bash
-npm run build
-npm run preview
-```
+    npm install
 
-## Deployment
+Run the development server:
 
-Deploy the repository as a Vite project on Vercel. Build command: `npm run build`; output directory: `dist`. The included `vercel.json` supports direct links to planet routes.
+    npm run dev
 
-## Demo scope
+Build for production:
 
-This is a frontend portfolio demonstration, not eight production services. The application uses local demo data and client-side state. The weather information is simulated; the streaming interface does not provide actual video playback. The current interface is primarily in Russian.
+    npm run build
 
-## Status
+## 🚀 Deployment
 
-Source structure reviewed; production build and browser testing should be completed before publishing. No backend or external API is required by the inspected application code.
+Deployed on Vercel.
+
+## 📌 About the Project
+
+This project demonstrates interactive web development,
+3D graphics, animation and multiple application interfaces
+within a single frontend architecture.
+
+The applications use demonstration data and are intended
+for portfolio and educational purposes.
+
+## 👨‍💻 Developer
+
+**Adilet Beketay**
+
+Based in Almaty, Kazakhstan.
+
+Open to freelance projects, frontend development
+and international collaborations.
+
+[GitHub Profile](https://github.com/adik-beketayev)
