@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Droplets, Wind, Gauge, Sunrise, Sunset, ThermometerSun, Eye, CloudRain, Cloud, Sun, CloudSnow, CloudLightning, Moon, MapPin } from 'lucide-react';
@@ -43,8 +44,7 @@ export default function UranusPage() {
     <PageWrapper accentColor="#80deea" bgColor="#0a1520">
       <div className="uranus-page">
         <div className="uranus-demo-badge">
-          <Eye size={14} /> Demo Mode — данные не являются реальным прогнозом
-        </div>
+          <Eye size={14} />{" " + tr("Demo Mode — данные не являются реальным прогнозом")}</div>
 
         {/* Header */}
         <header className="uranus-header">
@@ -65,7 +65,7 @@ export default function UranusPage() {
             <motion.div className="uranus-search-modal" initial={{ y: -20 }} animate={{ y: 0 }} onClick={e => e.stopPropagation()}>
               <div className="uranus-search-input">
                 <Search size={18} />
-                <input autoFocus placeholder="Поиск города..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+                <input autoFocus placeholder={tr("Поиск города...")} value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
               </div>
               <div className="uranus-city-list">
                 {filteredCities.map(city => (
@@ -73,7 +73,7 @@ export default function UranusPage() {
                     <MapPin size={14} /> {city}
                   </button>
                 ))}
-                {filteredCities.length === 0 && <p className="uranus-no-results">Город не найден в демо-данных</p>}
+                {filteredCities.length === 0 && <p className="uranus-no-results">{tr("Город не найден в демо-данных")}</p>}
               </div>
             </motion.div>
           </motion.div>
@@ -85,7 +85,7 @@ export default function UranusPage() {
             <div className="uranus-icon">{weatherIcons[weather.icon]}</div>
             <div className="uranus-temp">{displayTemp(weather.temp)}</div>
             <div className="uranus-desc">{weather.description}</div>
-            <div className="uranus-feels">Ощущается как {displayTemp(weather.feelsLike)}</div>
+            <div className="uranus-feels">{tr("Ощущается как") + " "}{displayTemp(weather.feelsLike)}</div>
           </div>
         </motion.div>
 
@@ -94,28 +94,28 @@ export default function UranusPage() {
           <div className="uranus-stat-card">
             <Droplets size={20} color="#42a5f5" />
             <div>
-              <span className="uranus-stat-label">Влажность</span>
+              <span className="uranus-stat-label">{tr("Влажность")}</span>
               <span className="uranus-stat-value">{weather.humidity}%</span>
             </div>
           </div>
           <div className="uranus-stat-card">
             <Wind size={20} color="#80deea" />
             <div>
-              <span className="uranus-stat-label">Ветер</span>
-              <span className="uranus-stat-value">{weather.wind} м/с</span>
+              <span className="uranus-stat-label">{tr("Ветер")}</span>
+              <span className="uranus-stat-value">{weather.wind}{" " + tr("м/с")}</span>
             </div>
           </div>
           <div className="uranus-stat-card">
             <Gauge size={20} color="#a5d6a7" />
             <div>
-              <span className="uranus-stat-label">Давление</span>
-              <span className="uranus-stat-value">{weather.pressure} гПа</span>
+              <span className="uranus-stat-label">{tr("Давление")}</span>
+              <span className="uranus-stat-value">{weather.pressure}{" " + tr("гПа")}</span>
             </div>
           </div>
           <div className="uranus-stat-card">
             <ThermometerSun size={20} color="#ffab91" />
             <div>
-              <span className="uranus-stat-label">Ощущается</span>
+              <span className="uranus-stat-label">{tr("Ощущается")}</span>
               <span className="uranus-stat-value">{displayTemp(weather.feelsLike)}</span>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function UranusPage() {
           <div className="uranus-sun-item">
             <Sunrise size={24} color="#ffd54f" />
             <div>
-              <span className="uranus-stat-label">Восход</span>
+              <span className="uranus-stat-label">{tr("Восход")}</span>
               <span className="uranus-stat-value">{weather.sunrise}</span>
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function UranusPage() {
           <div className="uranus-sun-item">
             <Sunset size={24} color="#ff9800" />
             <div>
-              <span className="uranus-stat-label">Закат</span>
+              <span className="uranus-stat-label">{tr("Закат")}</span>
               <span className="uranus-stat-value">{weather.sunset}</span>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function UranusPage() {
 
         {/* Hourly */}
         <section className="uranus-section">
-          <h3>Почасовой прогноз</h3>
+          <h3>{tr("Почасовой прогноз")}</h3>
           <div className="uranus-hourly">
             {weather.hourly.map((h, i) => (
               <div key={i} className="uranus-hour-card">
@@ -156,7 +156,7 @@ export default function UranusPage() {
 
         {/* Weekly */}
         <section className="uranus-section">
-          <h3>Прогноз на неделю</h3>
+          <h3>{tr("Прогноз на неделю")}</h3>
           <div className="uranus-weekly">
             {weather.weekly.map((d, i) => (
               <div key={i} className="uranus-day-card">

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -189,7 +190,7 @@ interface WeatherState {
 
 export const useWeatherStore = create<WeatherState>((set) => ({
   unit: 'C',
-  selectedCity: 'Москва',
+  selectedCity: tr("Москва"),
   toggleUnit: () => set((s) => ({ unit: s.unit === 'C' ? 'F' : 'C' })),
   setCity: (city) => set({ selectedCity: city }),
 }));

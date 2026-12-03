@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Star, Clock, Heart, Play, X, ChevronLeft, ChevronRight, Film, Bookmark } from 'lucide-react';
@@ -8,7 +9,7 @@ import './EarthPage.css';
 
 export default function EarthPage() {
   const [search, setSearch] = useState('');
-  const [genre, setGenre] = useState('Все');
+  const [genre, setGenre] = useState(tr("Все"));
   const [selectedMovie, setSelectedMovie] = useState<number | null>(null);
   const [showPlayer, setShowPlayer] = useState(false);
   const { favorites, watchHistory, toggleFavorite, addToHistory } = useStreamingStore();
@@ -16,7 +17,7 @@ export default function EarthPage() {
   const filteredMovies = useMemo(() => {
     return MOVIES.filter(m => {
       const matchSearch = m.title.toLowerCase().includes(search.toLowerCase());
-      const matchGenre = genre === 'Все' || m.genre.includes(genre);
+      const matchGenre = genre === tr("Все") || m.genre.includes(genre);
       return matchSearch && matchGenre;
     });
   }, [search, genre]);
@@ -52,11 +53,8 @@ export default function EarthPage() {
             </motion.div>
             <motion.div className="earth-hero-actions" initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.6 }}>
               <button className="earth-play-btn" onClick={() => { setSelectedMovie(heroMovie.id); setShowPlayer(true); addToHistory(heroMovie.id); }}>
-                <Play size={20} fill="white" /> Смотреть
-              </button>
-              <button className="earth-info-btn" onClick={() => setSelectedMovie(heroMovie.id)}>
-                Подробнее
-              </button>
+                <Play size={20} fill="white" />{" " + tr("Смотреть")}</button>
+              <button className="earth-info-btn" onClick={() => setSelectedMovie(heroMovie.id)}>{tr("Подробнее")}</button>
             </motion.div>
           </div>
         </div>
@@ -65,7 +63,7 @@ export default function EarthPage() {
         <div className="earth-toolbar">
           <div className="earth-search">
             <Search size={18} />
-            <input placeholder="Поиск фильмов..." value={search} onChange={e => setSearch(e.target.value)} />
+            <input placeholder={tr("Поиск фильмов...")} value={search} onChange={e => setSearch(e.target.value)} />
           </div>
           <div className="earth-genres">
             {MOVIE_GENRES.map(g => (
@@ -79,8 +77,7 @@ export default function EarthPage() {
         {/* Movie Carousel - All Movies */}
         <section className="earth-section">
           <h2 className="earth-section-title">
-            <Film size={20} /> Все фильмы
-          </h2>
+            <Film size={20} />{" " + tr("Все фильмы")}</h2>
           <div className="earth-carousel-wrap">
             <button className="earth-scroll-btn left" onClick={() => scroll(-1)}><ChevronLeft size={20} /></button>
             <div className="earth-carousel" ref={scrollRef}>
@@ -91,7 +88,7 @@ export default function EarthPage() {
                     <h4>{m.title}</h4>
                     <span>{m.year} · <Star size={12} fill="#f59e0b" color="#f59e0b" /> {m.rating}</span>
                   </div>
-                  <button className="earth-poster-fav" onClick={e => { e.stopPropagation(); toggleFavorite(m.id); }} aria-label="В избранное">
+                  <button className="earth-poster-fav" onClick={e => { e.stopPropagation(); toggleFavorite(m.id); }} aria-label={tr("В избранное")}>
                     <Heart size={16} fill={favorites.includes(m.id) ? '#ef4444' : 'none'} color={favorites.includes(m.id) ? '#ef4444' : '#8888a8'} />
                   </button>
                 </motion.div>
@@ -104,7 +101,7 @@ export default function EarthPage() {
         {/* Favorites */}
         {favoriteMovies.length > 0 && (
           <section className="earth-section">
-            <h2 className="earth-section-title"><Bookmark size={20} /> Избранное</h2>
+            <h2 className="earth-section-title"><Bookmark size={20} />{" " + tr("Избранное")}</h2>
             <div className="earth-carousel">
               {favoriteMovies.map(m => (
                 <motion.div key={m.id} className="earth-poster-card" whileHover={{ scale: 1.05 }} onClick={() => setSelectedMovie(m.id)}>
@@ -119,7 +116,7 @@ export default function EarthPage() {
         {/* History */}
         {historyMovies.length > 0 && (
           <section className="earth-section">
-            <h2 className="earth-section-title"><Clock size={20} /> История просмотра</h2>
+            <h2 className="earth-section-title"><Clock size={20} />{" " + tr("История просмотра")}</h2>
             <div className="earth-carousel">
               {historyMovies.map(m => (
                 <motion.div key={m.id} className="earth-poster-card small" whileHover={{ scale: 1.05 }} onClick={() => setSelectedMovie(m.id)}>
@@ -155,12 +152,11 @@ export default function EarthPage() {
                       {movie.genre.map(g => <span key={g} className="earth-modal-genre">{g}</span>)}
                     </div>
                     <p className="earth-modal-desc">{movie.description}</p>
-                    <p className="earth-modal-crew"><strong>Режиссёр:</strong> {movie.director}</p>
-                    <p className="earth-modal-crew"><strong>В ролях:</strong> {movie.cast.join(', ')}</p>
+                    <p className="earth-modal-crew"><strong>{tr("Режиссёр:")}</strong> {movie.director}</p>
+                    <p className="earth-modal-crew"><strong>{tr("В ролях:")}</strong> {movie.cast.join(', ')}</p>
                     <div className="earth-modal-actions">
                       <button className="earth-play-btn" onClick={() => { setShowPlayer(true); addToHistory(movie.id); }}>
-                        <Play size={18} fill="white" /> Смотреть
-                      </button>
+                        <Play size={18} fill="white" />{" " + tr("Смотреть")}</button>
                       <button className={`earth-fav-btn ${favorites.includes(movie.id) ? 'active' : ''}`} onClick={() => toggleFavorite(movie.id)}>
                         <Heart size={18} fill={favorites.includes(movie.id) ? '#ef4444' : 'none'} />
                       </button>
@@ -181,8 +177,8 @@ export default function EarthPage() {
                 <div className="earth-player-placeholder">
                   <Play size={64} />
                   <h3>{movie.title}</h3>
-                  <p>Демонстрационный режим — видео не загружено</p>
-                  <p style={{fontSize:'0.8rem', color:'#555570'}}>В рабочей версии здесь будет полноценный видеоплеер</p>
+                  <p>{tr("Демонстрационный режим — видео не загружено")}</p>
+                  <p style={{fontSize:'0.8rem', color:'#555570'}}>{tr("В рабочей версии здесь будет полноценный видеоплеер")}</p>
                 </div>
               </div>
             </motion.div>

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Code, Smartphone, Server, Brain, Cloud, Shield, ArrowRight, Star, CheckCircle, ChevronDown, Send, Mail, Phone, MapPin, Building2 } from 'lucide-react';
@@ -35,19 +36,19 @@ export default function SaturnPage() {
         <section className="saturn-hero">
           <div className="saturn-hero-bg" />
           <motion.div className="saturn-hero-content" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <span className="saturn-hero-badge"><Building2 size={14} /> Демонстрационный сайт IT-компании</span>
-            <h1>Создаём <span className="saturn-gradient">цифровые продукты</span> мирового уровня</h1>
-            <p>Команда экспертов в разработке, дизайне и DevOps. От идеи до масштабирования — мы превращаем сложные задачи в элегантные решения.</p>
+            <span className="saturn-hero-badge"><Building2 size={14} />{" " + tr("Демонстрационный сайт IT-компании")}</span>
+            <h1>{tr("Создаём") + " "}<span className="saturn-gradient">{tr("цифровые продукты")}</span>{" " + tr("мирового уровня")}</h1>
+            <p>{tr("Команда экспертов в разработке, дизайне и DevOps. От идеи до масштабирования — мы превращаем сложные задачи в элегантные решения.")}</p>
             <div className="saturn-hero-btns">
-              <a href="#contact" className="saturn-btn primary">Обсудить проект</a>
-              <a href="#cases" className="saturn-btn secondary">Наши кейсы <ArrowRight size={16} /></a>
+              <a href="#contact" className="saturn-btn primary">{tr("Обсудить проект")}</a>
+              <a href="#cases" className="saturn-btn secondary">{tr("Наши кейсы") + " "}<ArrowRight size={16} /></a>
             </div>
           </motion.div>
         </section>
 
         {/* Services */}
         <section className="saturn-section" id="services">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Услуги</span><h2>Что мы делаем</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Услуги")}</span><h2>{tr("Что мы делаем")}</h2></motion.div>
           <div className="saturn-services-grid">
             {SERVICES.map((s, i) => (
               <motion.div key={s.title} className="saturn-service-card" {...fadeUp} transition={{ delay: i * 0.1, duration: 0.5 }}>
@@ -61,7 +62,7 @@ export default function SaturnPage() {
 
         {/* Tech Stack */}
         <section className="saturn-section">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Технологии</span><h2>Наш стек</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Технологии")}</span><h2>{tr("Наш стек")}</h2></motion.div>
           <motion.div className="saturn-tech-grid" {...fadeUp}>
             {TECH_STACK.map(t => <span key={t} className="saturn-tech-tag">{t}</span>)}
           </motion.div>
@@ -69,7 +70,7 @@ export default function SaturnPage() {
 
         {/* Cases */}
         <section className="saturn-section" id="cases">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Портфолио</span><h2>Наши кейсы</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Портфолио")}</span><h2>{tr("Наши кейсы")}</h2></motion.div>
           <div className="saturn-cases-grid">
             {COMPANY_CASES.map((c, i) => (
               <motion.div key={c.id} className="saturn-case-card" {...fadeUp} transition={{ delay: i * 0.1 }} onClick={() => setSelectedCase(c.id)}>
@@ -78,7 +79,7 @@ export default function SaturnPage() {
                   <span className="saturn-case-category">{c.category}</span>
                   <h3>{c.title}</h3>
                   <p>{c.client}</p>
-                  <span className="saturn-case-link">Подробнее <ArrowRight size={14} /></span>
+                  <span className="saturn-case-link">{tr("Подробнее") + " "}<ArrowRight size={14} /></span>
                 </div>
               </motion.div>
             ))}
@@ -96,9 +97,9 @@ export default function SaturnPage() {
                 <h2>{caseDetail.title}</h2>
                 <p className="saturn-modal-client">{caseDetail.client}</p>
                 <p>{caseDetail.description}</p>
-                <h4>Технологии</h4>
+                <h4>{tr("Технологии")}</h4>
                 <div className="saturn-modal-tags">{caseDetail.technologies.map(t => <span key={t}>{t}</span>)}</div>
-                <h4>Результаты</h4>
+                <h4>{tr("Результаты")}</h4>
                 <ul>{caseDetail.results.map(r => <li key={r}><CheckCircle size={14} color="#22c55e" /> {r}</li>)}</ul>
               </div>
             </motion.div>
@@ -107,7 +108,7 @@ export default function SaturnPage() {
 
         {/* Process */}
         <section className="saturn-section">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Процесс</span><h2>Как мы работаем</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Процесс")}</span><h2>{tr("Как мы работаем")}</h2></motion.div>
           <div className="saturn-process-grid">
             {PROCESS_STEPS.map((s, i) => (
               <motion.div key={s.step} className="saturn-process-step" {...fadeUp} transition={{ delay: i * 0.15 }}>
@@ -121,7 +122,7 @@ export default function SaturnPage() {
 
         {/* Team */}
         <section className="saturn-section">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Команда</span><h2>Наши эксперты</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Команда")}</span><h2>{tr("Наши эксперты")}</h2></motion.div>
           <div className="saturn-team-grid">
             {TEAM_MEMBERS.map((m, i) => (
               <motion.div key={m.id} className="saturn-team-card" {...fadeUp} transition={{ delay: i * 0.1 }}>
@@ -136,7 +137,7 @@ export default function SaturnPage() {
 
         {/* Testimonials */}
         <section className="saturn-section">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Отзывы</span><h2>Что говорят клиенты</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Отзывы")}</span><h2>{tr("Что говорят клиенты")}</h2></motion.div>
           <div className="saturn-testimonials">
             {TESTIMONIALS.map((t, i) => (
               <motion.div key={i} className="saturn-testimonial" {...fadeUp} transition={{ delay: i * 0.1 }}>
@@ -153,7 +154,7 @@ export default function SaturnPage() {
 
         {/* FAQ */}
         <section className="saturn-section">
-          <motion.div {...fadeUp}><span className="saturn-section-label">FAQ</span><h2>Часто задаваемые вопросы</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("FAQ")}</span><h2>{tr("Часто задаваемые вопросы")}</h2></motion.div>
           <div className="saturn-faq">
             {FAQ_ITEMS.map((item, i) => (
               <motion.div key={i} className={`saturn-faq-item ${openFaq === i ? 'open' : ''}`} {...fadeUp}>
@@ -169,28 +170,27 @@ export default function SaturnPage() {
 
         {/* Contact */}
         <section className="saturn-section" id="contact">
-          <motion.div {...fadeUp}><span className="saturn-section-label">Контакты</span><h2>Свяжитесь с нами</h2></motion.div>
+          <motion.div {...fadeUp}><span className="saturn-section-label">{tr("Контакты")}</span><h2>{tr("Свяжитесь с нами")}</h2></motion.div>
           <div className="saturn-contact-grid">
             <motion.form className="saturn-form" onSubmit={handleSubmit} {...fadeUp}>
-              <input type="text" placeholder="Ваше имя" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
-              <input type="email" placeholder="Email" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} required />
-              <textarea placeholder="Расскажите о вашем проекте" rows={5} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} required />
+              <input type="text" placeholder={tr("Ваше имя")} value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />
+              <input type="email" placeholder={tr("Email")} value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} required />
+              <textarea placeholder={tr("Расскажите о вашем проекте")} rows={5} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})} required />
               <button type="submit" className="saturn-btn primary">
-                <Send size={16} /> Отправить (демо)
-              </button>
-              {formSent && <p className="saturn-form-success"><CheckCircle size={16} /> Сообщение отправлено (демонстрация)</p>}
+                <Send size={16} />{" " + tr("Отправить (демо)")}</button>
+              {formSent && <p className="saturn-form-success"><CheckCircle size={16} />{" " + tr("Сообщение отправлено (демонстрация)")}</p>}
             </motion.form>
             <motion.div className="saturn-contact-info" {...fadeUp}>
-              <div className="saturn-contact-item"><Mail size={18} /> info@demo-company.ru (демо)</div>
-              <div className="saturn-contact-item"><Phone size={18} /> +7 (000) 000-00-00 (демо)</div>
-              <div className="saturn-contact-item"><MapPin size={18} /> Москва, Россия (демо)</div>
+              <div className="saturn-contact-item"><Mail size={18} />{" " + tr("info@demo-company.ru (демо)")}</div>
+              <div className="saturn-contact-item"><Phone size={18} />{" " + tr("+7 (000) 000-00-00 (демо)")}</div>
+              <div className="saturn-contact-item"><MapPin size={18} />{" " + tr("Москва, Россия (демо)")}</div>
             </motion.div>
           </div>
         </section>
 
         {/* Footer */}
         <footer className="saturn-footer">
-          <p>© 2024 TechCraft (демо) — Демонстрационный сайт IT-компании</p>
+          <p>{tr("© 2024 TechCraft (демо) — Демонстрационный сайт IT-компании")}</p>
         </footer>
       </div>
     </PageWrapper>

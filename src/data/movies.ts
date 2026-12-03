@@ -1,3 +1,5 @@
+import { escapeSvgText } from '../i18n';
+import { tr } from '../i18n';
 import type { Movie } from '../types';
 
 function makeMoviePoster(title: string, hue: number): string {
@@ -7,7 +9,7 @@ function makeMoviePoster(title: string, hue: number): string {
       <stop offset="100%" style="stop-color:hsl(${hue+40},50%,10%)"/>
     </linearGradient></defs>
     <rect width="300" height="450" fill="url(#g)" rx="8"/>
-    <text x="150" y="225" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="16" fill="rgba(255,255,255,0.8)" font-weight="600">${title}</text>
+    <text x="150" y="225" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="16" fill="rgba(255,255,255,0.8)" font-weight="600">${escapeSvgText(title)}</text>
   </svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
@@ -19,20 +21,20 @@ function makeBackdrop(title: string, hue: number): string {
       <stop offset="100%" style="stop-color:hsl(${hue+50},40%,8%)"/>
     </linearGradient></defs>
     <rect width="1200" height="500" fill="url(#g)"/>
-    <text x="600" y="250" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="32" fill="rgba(255,255,255,0.6)" font-weight="700">${title}</text>
+    <text x="600" y="250" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="32" fill="rgba(255,255,255,0.6)" font-weight="700">${escapeSvgText(title)}</text>
   </svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
 export const MOVIES: Movie[] = [
-  { id: 1, title: 'Звёздный путь', year: 2024, genre: ['Фантастика', 'Приключения'], rating: 8.7, duration: '2ч 15мин', poster: makeMoviePoster('Звёздный путь', 220), backdrop: makeBackdrop('Звёздный путь', 220), description: 'Эпическое путешествие через неизведанные галактики. Экипаж исследовательского корабля сталкивается с загадочной аномалией, которая ставит под вопрос само существование человечества.', director: 'Иван Орлов', cast: ['Дмитрий Нагиев', 'Анна Сидорова', 'Петр Козлов'] },
-  { id: 2, title: 'Тень кода', year: 2024, genre: ['Триллер', 'Драма'], rating: 8.2, duration: '1ч 58мин', poster: makeMoviePoster('Тень кода', 160), backdrop: makeBackdrop('Тень кода', 160), description: 'Программист обнаруживает скрытый алгоритм в системе мирового банка. Теперь ему предстоит выбрать между правдой и безопасностью.', director: 'Мария Светлова', cast: ['Алексей Чадов', 'Ирина Старшенбаум'] },
-  { id: 3, title: 'Последний рассвет', year: 2023, genre: ['Драма', 'Романтика'], rating: 7.9, duration: '2ч 05мин', poster: makeMoviePoster('Последний рассвет', 30), backdrop: makeBackdrop('Последний рассвет', 30), description: 'История двух людей, которые встречаются в самый переломный момент своей жизни на фоне уходящей эпохи.', director: 'Алексей Учитель', cast: ['Мария Миронова', 'Данила Козловский'] },
-  { id: 4, title: 'Механизм', year: 2024, genre: ['Фантастика', 'Экшен'], rating: 8.5, duration: '2ч 22мин', poster: makeMoviePoster('Механизм', 280), backdrop: makeBackdrop('Механизм', 280), description: 'В мире, где роботы обрели сознание, один инженер пытается предотвратить войну между людьми и машинами.', director: 'Сергей Безруков', cast: ['Фёдор Бондарчук', 'Светлана Ходченкова'] },
-  { id: 5, title: 'Глубина', year: 2023, genre: ['Детектив', 'Триллер'], rating: 7.8, duration: '1ч 45мин', poster: makeMoviePoster('Глубина', 190), backdrop: makeBackdrop('Глубина', 190), description: 'Детектив расследует серию загадочных исчезновений в прибрежном городке, где каждый хранит свой темный секрет.', director: 'Константин Хабенский', cast: ['Павел Прилучный', 'Елизавета Боярская'] },
-  { id: 6, title: 'Альфа', year: 2024, genre: ['Экшен', 'Фантастика'], rating: 8.0, duration: '2ч 10мин', poster: makeMoviePoster('Альфа', 350), backdrop: makeBackdrop('Альфа', 350), description: 'Группа элитных солдат отправляется на секретную миссию на далёкую планету, где их ждёт смертельная опасность.', director: 'Тимур Бекмамбетов', cast: ['Александр Петров', 'Юра Борисов'] },
-  { id: 7, title: 'Тишина', year: 2023, genre: ['Драма'], rating: 8.1, duration: '1ч 50мин', poster: makeMoviePoster('Тишина', 80), backdrop: makeBackdrop('Тишина', 80), description: 'Глухой музыкант создаёт симфонию, которую может услышать только он сам. История о внутренней гармонии.', director: 'Андрей Звягинцев', cast: ['Иван Янковский', 'Юлия Пересильд'] },
-  { id: 8, title: 'Нулевая точка', year: 2024, genre: ['Фантастика', 'Триллер'], rating: 8.4, duration: '2ч 18мин', poster: makeMoviePoster('Нулевая точка', 250), backdrop: makeBackdrop('Нулевая точка', 250), description: 'Учёные открывают портал в параллельную вселенную, но каждый переход меняет реальность навсегда.', director: 'Фёдор Бондарчук', cast: ['Тимофей Трибунцев', 'Ирина Старшенбаум'] },
+  { id: 1, title: tr("Звёздный путь"), year: 2024, genre: [tr("Фантастика"), tr("Приключения")], rating: 8.7, duration: tr("2ч 15мин"), poster: makeMoviePoster(tr("Звёздный путь"), 220), backdrop: makeBackdrop(tr("Звёздный путь"), 220), description: tr("Эпическое путешествие через неизведанные галактики. Экипаж исследовательского корабля сталкивается с загадочной аномалией, которая ставит под вопрос само существование человечества."), director: tr("Иван Орлов"), cast: [tr("Дмитрий Нагиев"), tr("Анна Сидорова"), tr("Петр Козлов")] },
+  { id: 2, title: tr("Тень кода"), year: 2024, genre: [tr("Триллер"), tr("Драма")], rating: 8.2, duration: tr("1ч 58мин"), poster: makeMoviePoster(tr("Тень кода"), 160), backdrop: makeBackdrop(tr("Тень кода"), 160), description: tr("Программист обнаруживает скрытый алгоритм в системе мирового банка. Теперь ему предстоит выбрать между правдой и безопасностью."), director: tr("Мария Светлова"), cast: [tr("Алексей Чадов"), tr("Ирина Старшенбаум")] },
+  { id: 3, title: tr("Последний рассвет"), year: 2023, genre: [tr("Драма"), tr("Романтика")], rating: 7.9, duration: tr("2ч 05мин"), poster: makeMoviePoster(tr("Последний рассвет"), 30), backdrop: makeBackdrop(tr("Последний рассвет"), 30), description: tr("История двух людей, которые встречаются в самый переломный момент своей жизни на фоне уходящей эпохи."), director: tr("Алексей Учитель"), cast: [tr("Мария Миронова"), tr("Данила Козловский")] },
+  { id: 4, title: tr("Механизм"), year: 2024, genre: [tr("Фантастика"), tr("Экшен")], rating: 8.5, duration: tr("2ч 22мин"), poster: makeMoviePoster(tr("Механизм"), 280), backdrop: makeBackdrop(tr("Механизм"), 280), description: tr("В мире, где роботы обрели сознание, один инженер пытается предотвратить войну между людьми и машинами."), director: tr("Сергей Безруков"), cast: [tr("Фёдор Бондарчук"), tr("Светлана Ходченкова")] },
+  { id: 5, title: tr("Глубина"), year: 2023, genre: [tr("Детектив"), tr("Триллер")], rating: 7.8, duration: tr("1ч 45мин"), poster: makeMoviePoster(tr("Глубина"), 190), backdrop: makeBackdrop(tr("Глубина"), 190), description: tr("Детектив расследует серию загадочных исчезновений в прибрежном городке, где каждый хранит свой темный секрет."), director: tr("Константин Хабенский"), cast: [tr("Павел Прилучный"), tr("Елизавета Боярская")] },
+  { id: 6, title: tr("Альфа"), year: 2024, genre: [tr("Экшен"), tr("Фантастика")], rating: 8.0, duration: tr("2ч 10мин"), poster: makeMoviePoster(tr("Альфа"), 350), backdrop: makeBackdrop(tr("Альфа"), 350), description: tr("Группа элитных солдат отправляется на секретную миссию на далёкую планету, где их ждёт смертельная опасность."), director: tr("Тимур Бекмамбетов"), cast: [tr("Александр Петров"), tr("Юра Борисов")] },
+  { id: 7, title: tr("Тишина"), year: 2023, genre: [tr("Драма")], rating: 8.1, duration: tr("1ч 50мин"), poster: makeMoviePoster(tr("Тишина"), 80), backdrop: makeBackdrop(tr("Тишина"), 80), description: tr("Глухой музыкант создаёт симфонию, которую может услышать только он сам. История о внутренней гармонии."), director: tr("Андрей Звягинцев"), cast: [tr("Иван Янковский"), tr("Юлия Пересильд")] },
+  { id: 8, title: tr("Нулевая точка"), year: 2024, genre: [tr("Фантастика"), tr("Триллер")], rating: 8.4, duration: tr("2ч 18мин"), poster: makeMoviePoster(tr("Нулевая точка"), 250), backdrop: makeBackdrop(tr("Нулевая точка"), 250), description: tr("Учёные открывают портал в параллельную вселенную, но каждый переход меняет реальность навсегда."), director: tr("Фёдор Бондарчук"), cast: [tr("Тимофей Трибунцев"), tr("Ирина Старшенбаум")] },
 ];
 
-export const MOVIE_GENRES = ['Все', 'Фантастика', 'Триллер', 'Драма', 'Экшен', 'Детектив', 'Романтика', 'Приключения'];
+export const MOVIE_GENRES = [tr("Все"), tr("Фантастика"), tr("Триллер"), tr("Драма"), tr("Экшен"), tr("Детектив"), tr("Романтика"), tr("Приключения")];

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, Repeat, Repeat1, Shuffle, Search, Heart, ListMusic, Music, Plus, Clock } from 'lucide-react';
@@ -14,7 +15,7 @@ function formatTime(seconds: number): string {
 
 export default function NeptunePage() {
   const [search, setSearch] = useState('');
-  const [genre, setGenre] = useState('Все');
+  const [genre, setGenre] = useState(tr("Все"));
   const [tab, setTab] = useState<'library' | 'playlists' | 'favorites'>('library');
   const progressRef = useRef<HTMLDivElement>(null);
   const intervalRef = useRef<number | null>(null);
@@ -47,7 +48,7 @@ export default function NeptunePage() {
   const filteredTracks = useMemo(() => {
     return TRACKS.filter(t => {
       const matchSearch = t.title.toLowerCase().includes(search.toLowerCase()) || t.artist.toLowerCase().includes(search.toLowerCase());
-      const matchGenre = genre === 'Все' || t.genre === genre;
+      const matchGenre = genre === tr("Все") || t.genre === genre;
       return matchSearch && matchGenre;
     });
   }, [search, genre]);
@@ -78,13 +79,11 @@ export default function NeptunePage() {
           </h1>
           <nav className="neptune-nav">
             <button className={`neptune-nav-btn ${tab === 'library' ? 'active' : ''}`} onClick={() => setTab('library')}>
-              <ListMusic size={18} /> Библиотека
-            </button>
+              <ListMusic size={18} />{" " + tr("Библиотека")}</button>
             <button className={`neptune-nav-btn ${tab === 'playlists' ? 'active' : ''}`} onClick={() => setTab('playlists')}>
-              <Plus size={18} /> Плейлисты
-            </button>
+              <Plus size={18} />{" " + tr("Плейлисты")}</button>
             <button className={`neptune-nav-btn ${tab === 'favorites' ? 'active' : ''}`} onClick={() => setTab('favorites')}>
-              <Heart size={18} /> Избранное ({favoriteTracks.length})
+              <Heart size={18} />{" " + tr("Избранное (")}{favoriteTracks.length})
             </button>
           </nav>
 
@@ -99,7 +98,7 @@ export default function NeptunePage() {
                   <img src={pl.cover} alt={pl.name} />
                   <div>
                     <span className="neptune-pl-name">{pl.name}</span>
-                    <span className="neptune-pl-count">{pl.tracks.length} треков</span>
+                    <span className="neptune-pl-count">{pl.tracks.length}{" " + tr("треков")}</span>
                   </div>
                 </div>
               ))}
@@ -123,7 +122,7 @@ export default function NeptunePage() {
           <div className="neptune-top">
             <div className="neptune-search">
               <Search size={18} />
-              <input placeholder="Поиск треков..." value={search} onChange={e => setSearch(e.target.value)} />
+              <input placeholder={tr("Поиск треков...")} value={search} onChange={e => setSearch(e.target.value)} />
             </div>
             <div className="neptune-genres">
               {MUSIC_GENRES.map(g => (
@@ -139,8 +138,8 @@ export default function NeptunePage() {
             <div className="neptune-track-list">
               <div className="neptune-track-header">
                 <span className="neptune-th-num">#</span>
-                <span className="neptune-th-title">Название</span>
-                <span className="neptune-th-album">Альбом</span>
+                <span className="neptune-th-title">{tr("Название")}</span>
+                <span className="neptune-th-album">{tr("Альбом")}</span>
                 <span className="neptune-th-dur"><Clock size={14} /></span>
                 <span className="neptune-th-fav"></span>
               </div>
@@ -185,7 +184,7 @@ export default function NeptunePage() {
               {favoriteTracks.length === 0 ? (
                 <div className="neptune-empty">
                   <Heart size={48} />
-                  <p>Нет избранных треков</p>
+                  <p>{tr("Нет избранных треков")}</p>
                 </div>
               ) : (
                 favoriteTracks.map((t, i) => (

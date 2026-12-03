@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { motion } from 'framer-motion';
 
 export default function LoadingScreen() {
@@ -51,9 +52,7 @@ export default function LoadingScreen() {
           fontFamily: 'Inter, sans-serif',
           fontSize: '0.875rem',
           color: '#8888a8',
-        }}>
-          Загрузка проекта...
-        </p>
+        }}>{tr("Загрузка проекта...")}</p>
       </motion.div>
       <motion.div
         style={{

@@ -1,3 +1,4 @@
+import { tr, locale } from '../i18n';
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart3, TrendingUp, TrendingDown, ShoppingCart, Users, Percent, Search, Bell, Settings, Download, ChevronDown, LayoutDashboard, Package, UserCog } from 'lucide-react';
@@ -15,7 +16,7 @@ export default function MarsPage() {
   const [showNotifications, setShowNotifications] = useState(false);
 
   const statusColors: Record<string, string> = { delivered: '#22c55e', processing: '#3b82f6', shipped: '#f59e0b', cancelled: '#ef4444' };
-  const statusLabels: Record<string, string> = { delivered: 'Доставлен', processing: 'В обработке', shipped: 'Отправлен', cancelled: 'Отменён' };
+  const statusLabels: Record<string, string> = { delivered: tr("Доставлен"), processing: tr("В обработке"), shipped: tr("Отправлен"), cancelled: tr("Отменён") };
 
   const filteredOrders = useMemo(() => {
     let result = DASHBOARD_ORDERS.filter(o => o.customer.toLowerCase().includes(orderSearch.toLowerCase()) || o.id.toLowerCase().includes(orderSearch.toLowerCase()));
@@ -24,7 +25,7 @@ export default function MarsPage() {
   }, [orderSearch, orderSort]);
 
   const exportCSV = () => {
-    const headers = 'ID,Клиент,Email,Сумма,Статус,Дата,Товаров\n';
+    const headers = tr("ID,Клиент,Email,Сумма,Статус,Дата,Товаров") + "\n";
     const rows = DASHBOARD_ORDERS.map(o => `${o.id},${o.customer},${o.email},${o.total},${statusLabels[o.status]},${o.date},${o.items}`).join('\n');
     const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -40,10 +41,10 @@ export default function MarsPage() {
   };
 
   const menuItems = [
-    { id: 'overview', icon: <LayoutDashboard size={18} />, label: 'Обзор' },
-    { id: 'orders', icon: <Package size={18} />, label: 'Заказы' },
-    { id: 'users', icon: <UserCog size={18} />, label: 'Пользователи' },
-    { id: 'settings', icon: <Settings size={18} />, label: 'Настройки' },
+    { id: 'overview', icon: <LayoutDashboard size={18} />, label: tr("Обзор") },
+    { id: 'orders', icon: <Package size={18} />, label: tr("Заказы") },
+    { id: 'users', icon: <UserCog size={18} />, label: tr("Пользователи") },
+    { id: 'settings', icon: <Settings size={18} />, label: tr("Настройки") },
   ];
 
   return (
@@ -53,7 +54,7 @@ export default function MarsPage() {
         <aside className={`mars-sidebar ${sidebarOpen ? 'open' : 'collapsed'}`}>
           <div className="mars-sidebar-logo">
             <BarChart3 size={24} color="#ef5350" />
-            {sidebarOpen && <span>AdminPanel</span>}
+            {sidebarOpen && <span>{tr("AdminPanel")}</span>}
           </div>
           <nav className="mars-sidebar-nav">
             {menuItems.map(item => (
@@ -65,7 +66,7 @@ export default function MarsPage() {
           </nav>
           <button className="mars-nav-item mars-nav-bottom" onClick={() => setSidebarOpen(!sidebarOpen)}>
             <ChevronDown size={18} style={{ transform: sidebarOpen ? 'rotate(0)' : 'rotate(-90deg)', transition: 'transform 0.3s' }} />
-            {sidebarOpen && <span>Свернуть</span>}
+            {sidebarOpen && <span>{tr("Свернуть")}</span>}
           </button>
         </aside>
 
@@ -74,7 +75,7 @@ export default function MarsPage() {
           {/* Top Bar */}
           <header className="mars-topbar">
             <h1 className="mars-page-title">
-              {menuItems.find(m => m.id === activeSection)?.label || 'Обзор'}
+              {menuItems.find(m => m.id === activeSection)?.label || tr("Обзор")}
             </h1>
             <div className="mars-topbar-right">
               <div className="mars-notification-wrap">
@@ -84,7 +85,7 @@ export default function MarsPage() {
                 </button>
                 {showNotifications && (
                   <div className="mars-notif-dropdown">
-                    <h4>Уведомления</h4>
+                    <h4>{tr("Уведомления")}</h4>
                     {NOTIFICATIONS.map(n => (
                       <div key={n.id} className="mars-notif-item">
                         <p>{n.text}</p>
@@ -95,8 +96,8 @@ export default function MarsPage() {
                 )}
               </div>
               <div className="mars-user-badge">
-                <div className="mars-user-avatar">АД</div>
-                {sidebarOpen && <span>Админ</span>}
+                <div className="mars-user-avatar">{tr("АД")}</div>
+                {sidebarOpen && <span>{tr("Админ")}</span>}
               </div>
             </div>
           </header>
@@ -125,11 +126,11 @@ export default function MarsPage() {
               <div className="mars-charts-grid">
                 <div className="mars-chart-card">
                   <div className="mars-chart-header">
-                    <h3>Выручка</h3>
+                    <h3>{tr("Выручка")}</h3>
                     <div className="mars-period-btns">
                       {['week', 'month', 'year'].map(p => (
                         <button key={p} className={period === p ? 'active' : ''} onClick={() => setPeriod(p)}>
-                          {p === 'week' ? 'Неделя' : p === 'month' ? 'Месяц' : 'Год'}
+                          {p === 'week' ? tr("Неделя") : p === 'month' ? tr("Месяц") : tr("Год")}
                         </button>
                       ))}
                     </div>
@@ -146,13 +147,13 @@ export default function MarsPage() {
                       <XAxis dataKey="month" stroke="#555570" fontSize={12} />
                       <YAxis stroke="#555570" fontSize={12} tickFormatter={v => `${(v/1000000).toFixed(1)}M`} />
                       <Tooltip contentStyle={{ background: '#1a1a2e', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#e8e8f0' }} />
-                      <Area type="monotone" dataKey="revenue" stroke="#6366f1" fill="url(#colorRev)" strokeWidth={2} />
+                      <Area type="monotone" dataKey="revenue" name={tr("Выручка")} stroke="#6366f1" fill="url(#colorRev)" strokeWidth={2} />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
 
                 <div className="mars-chart-card">
-                  <h3>Продажи по категориям</h3>
+                  <h3>{tr("Продажи по категориям")}</h3>
                   <ResponsiveContainer width="100%" height={260}>
                     <PieChart>
                       <Pie data={SALES_BY_CATEGORY} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={90} innerRadius={50} paddingAngle={3}>
@@ -168,14 +169,14 @@ export default function MarsPage() {
               {/* Recent Orders */}
               <div className="mars-chart-card">
                 <div className="mars-chart-header">
-                  <h3>Последние заказы</h3>
+                  <h3>{tr("Последние заказы")}</h3>
                   <button className="mars-export-btn" onClick={exportCSV}><Download size={14} /> CSV</button>
                 </div>
                 <div className="mars-table-wrap">
                   <table className="mars-table">
                     <thead>
                       <tr>
-                        <th>ID</th><th>Клиент</th><th>Сумма</th><th>Статус</th><th>Дата</th>
+                        <th>ID</th><th>{tr("Клиент")}</th><th>{tr("Сумма")}</th><th>{tr("Статус")}</th><th>{tr("Дата")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -183,7 +184,7 @@ export default function MarsPage() {
                         <tr key={o.id}>
                           <td className="mars-td-mono">{o.id}</td>
                           <td>{o.customer}</td>
-                          <td>₽{o.total.toLocaleString()}</td>
+                          <td>₽{o.total.toLocaleString(locale)}</td>
                           <td><span className="mars-status" style={{ background: `${statusColors[o.status]}15`, color: statusColors[o.status] }}>{statusLabels[o.status]}</span></td>
                           <td className="mars-td-muted">{o.date}</td>
                         </tr>
@@ -202,26 +203,26 @@ export default function MarsPage() {
                 <div className="mars-chart-header">
                   <div className="mars-search">
                     <Search size={16} />
-                    <input placeholder="Поиск заказов..." value={orderSearch} onChange={e => setOrderSearch(e.target.value)} />
+                    <input placeholder={tr("Поиск заказов...")} value={orderSearch} onChange={e => setOrderSearch(e.target.value)} />
                   </div>
                   <div style={{display:'flex', gap:'0.5rem'}}>
                     <select className="mars-select" value={orderSort} onChange={e => setOrderSort(e.target.value as any)}>
-                      <option value="date">По дате</option>
-                      <option value="total">По сумме</option>
+                      <option value="date">{tr("По дате")}</option>
+                      <option value="total">{tr("По сумме")}</option>
                     </select>
-                    <button className="mars-export-btn" onClick={exportCSV}><Download size={14} /> Экспорт CSV</button>
+                    <button className="mars-export-btn" onClick={exportCSV}><Download size={14} />{" " + tr("Экспорт CSV")}</button>
                   </div>
                 </div>
                 <div className="mars-table-wrap">
                   <table className="mars-table">
-                    <thead><tr><th>ID</th><th>Клиент</th><th>Email</th><th>Сумма</th><th>Товаров</th><th>Статус</th><th>Дата</th></tr></thead>
+                    <thead><tr><th>ID</th><th>{tr("Клиент")}</th><th>{tr("Email")}</th><th>{tr("Сумма")}</th><th>{tr("Товаров")}</th><th>{tr("Статус")}</th><th>{tr("Дата")}</th></tr></thead>
                     <tbody>
                       {filteredOrders.map(o => (
                         <tr key={o.id}>
                           <td className="mars-td-mono">{o.id}</td>
                           <td>{o.customer}</td>
                           <td className="mars-td-muted">{o.email}</td>
-                          <td>₽{o.total.toLocaleString()}</td>
+                          <td>₽{o.total.toLocaleString(locale)}</td>
                           <td>{o.items}</td>
                           <td><span className="mars-status" style={{ background: `${statusColors[o.status]}15`, color: statusColors[o.status] }}>{statusLabels[o.status]}</span></td>
                           <td className="mars-td-muted">{o.date}</td>
@@ -238,17 +239,17 @@ export default function MarsPage() {
           {activeSection === 'users' && (
             <div className="mars-content">
               <div className="mars-chart-card">
-                <h3>Управление пользователями</h3>
+                <h3>{tr("Управление пользователями")}</h3>
                 <div className="mars-table-wrap">
                   <table className="mars-table">
-                    <thead><tr><th>Имя</th><th>Email</th><th>Роль</th><th>Статус</th><th>Последний вход</th><th>Заказов</th></tr></thead>
+                    <thead><tr><th>{tr("Имя")}</th><th>{tr("Email")}</th><th>{tr("Роль")}</th><th>{tr("Статус")}</th><th>{tr("Последний вход")}</th><th>{tr("Заказов")}</th></tr></thead>
                     <tbody>
                       {DASHBOARD_USERS.map(u => (
                         <tr key={u.id}>
                           <td>{u.name}</td>
                           <td className="mars-td-muted">{u.email}</td>
-                          <td><span className="mars-role">{u.role}</span></td>
-                          <td><span className="mars-status" style={{ background: u.status === 'active' ? '#22c55e15' : '#ef444415', color: u.status === 'active' ? '#22c55e' : '#ef4444' }}>{u.status === 'active' ? 'Активен' : 'Неактивен'}</span></td>
+                          <td><span className="mars-role">{tr(`Роль: ${u.role}`)}</span></td>
+                          <td><span className="mars-status" style={{ background: u.status === 'active' ? '#22c55e15' : '#ef444415', color: u.status === 'active' ? '#22c55e' : '#ef4444' }}>{u.status === 'active' ? tr("Активен") : tr("Неактивен")}</span></td>
                           <td className="mars-td-muted">{u.lastLogin}</td>
                           <td>{u.orders}</td>
                         </tr>
@@ -264,27 +265,27 @@ export default function MarsPage() {
           {activeSection === 'settings' && (
             <div className="mars-content">
               <div className="mars-chart-card">
-                <h3>Настройки</h3>
-                <p style={{color:'#8888a8', marginTop:'0.5rem'}}>Это демонстрационная панель администратора. Настройки работают в режиме предпросмотра.</p>
+                <h3>{tr("Настройки")}</h3>
+                <p style={{color:'#8888a8', marginTop:'0.5rem'}}>{tr("Это демонстрационная панель администратора. Настройки работают в режиме предпросмотра.")}</p>
                 <div className="mars-settings-grid">
                   <div className="mars-setting-item">
-                    <label>Название магазина</label>
+                    <label>{tr("Название магазина")}</label>
                     <input type="text" defaultValue="StellarShop" className="mars-input" />
                   </div>
                   <div className="mars-setting-item">
-                    <label>Email уведомлений</label>
+                    <label>{tr("Email уведомлений")}</label>
                     <input type="email" defaultValue="admin@demo.ru" className="mars-input" />
                   </div>
                   <div className="mars-setting-item">
-                    <label>Валюта</label>
+                    <label>{tr("Валюта")}</label>
                     <select className="mars-input"><option>RUB (₽)</option><option>USD ($)</option></select>
                   </div>
                   <div className="mars-setting-item">
-                    <label>Часовой пояс</label>
-                    <select className="mars-input"><option>UTC+3 (Москва)</option><option>UTC+5 (Екатеринбург)</option></select>
+                    <label>{tr("Часовой пояс")}</label>
+                    <select className="mars-input"><option>{tr("UTC+3 (Москва)")}</option><option>{tr("UTC+5 (Екатеринбург)")}</option></select>
                   </div>
                 </div>
-                <button className="mars-save-btn" onClick={() => alert('Настройки сохранены (демо)')}>Сохранить настройки</button>
+                <button className="mars-save-btn" onClick={() => alert(tr("Настройки сохранены (демо)"))}>{tr("Сохранить настройки")}</button>
               </div>
             </div>
           )}

@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Orbit } from 'lucide-react';
@@ -15,7 +16,7 @@ export default function BackButton({ color = '#6366f1' }: BackButtonProps) {
       animate={{ opacity: 1, x: 0 }}
       transition={{ delay: 0.3 }}
       onClick={() => navigate('/')}
-      aria-label="Вернуться к Солнечной системе"
+      aria-label={tr("Вернуться к Солнечной системе")}
       style={{
         position: 'fixed',
         top: '1.25rem',
@@ -44,7 +45,7 @@ export default function BackButton({ color = '#6366f1' }: BackButtonProps) {
     >
       <ArrowLeft size={16} />
       <Orbit size={14} />
-      <span>К Солнечной системе</span>
+      <span>{tr("К Солнечной системе")}</span>
     </motion.button>
   );
 }

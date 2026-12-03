@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { Component, type ReactNode, type ErrorInfo } from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 
@@ -44,9 +45,9 @@ export default class ErrorBoundary extends Component<Props, State> {
           textAlign: 'center',
         }}>
           <AlertTriangle size={48} color="#ef4444" />
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 600 }}>Что-то пошло не так</h2>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 600 }}>{tr("Что-то пошло не так")}</h2>
           <p style={{ color: '#8888a8', maxWidth: 400 }}>
-            {this.state.error?.message || 'Произошла непредвиденная ошибка'}
+            {this.state.error?.message || tr("Произошла непредвиденная ошибка")}
           </p>
           <button
             onClick={this.handleReset}
@@ -64,9 +65,7 @@ export default class ErrorBoundary extends Component<Props, State> {
               fontSize: '1rem',
             }}
           >
-            <RefreshCw size={18} />
-            Попробовать снова
-          </button>
+            <RefreshCw size={18} />{tr("Попробовать снова")}</button>
         </div>
       );
     }

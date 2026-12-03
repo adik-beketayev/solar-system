@@ -1,3 +1,4 @@
+import { tr, locale } from '../i18n';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Star, Clock, Users, BookOpen, CheckCircle, Circle, Play, FileText, HelpCircle, X, GraduationCap } from 'lucide-react';
@@ -8,8 +9,8 @@ import './VenusPage.css';
 
 export default function VenusPage() {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('Все');
-  const [level, setLevel] = useState('Все');
+  const [category, setCategory] = useState(tr("Все"));
+  const [level, setLevel] = useState(tr("Все"));
   const [selectedCourse, setSelectedCourse] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<'catalog' | 'my'>('catalog');
 
@@ -18,8 +19,8 @@ export default function VenusPage() {
   const filteredCourses = useMemo(() => {
     return COURSES.filter(c => {
       const matchSearch = c.title.toLowerCase().includes(search.toLowerCase()) || c.instructor.toLowerCase().includes(search.toLowerCase());
-      const matchCategory = category === 'Все' || c.category === category;
-      const matchLevel = level === 'Все' || c.level === level;
+      const matchCategory = category === tr("Все") || c.category === category;
+      const matchLevel = level === tr("Все") || c.level === level;
       return matchSearch && matchCategory && matchLevel;
     });
   }, [search, category, level]);
@@ -47,15 +48,14 @@ export default function VenusPage() {
             </h1>
             <div className="venus-search">
               <Search size={18} />
-              <input placeholder="Поиск курсов..." value={search} onChange={e => setSearch(e.target.value)} />
+              <input placeholder={tr("Поиск курсов...")} value={search} onChange={e => setSearch(e.target.value)} />
             </div>
           </div>
           <div className="venus-tabs">
             <button className={`venus-tab ${activeTab === 'catalog' ? 'active' : ''}`} onClick={() => setActiveTab('catalog')}>
-              <BookOpen size={16} /> Каталог
-            </button>
+              <BookOpen size={16} />{" " + tr("Каталог")}</button>
             <button className={`venus-tab ${activeTab === 'my' ? 'active' : ''}`} onClick={() => setActiveTab('my')}>
-              <GraduationCap size={16} /> Мои курсы ({myCourses.length})
+              <GraduationCap size={16} />{" " + tr("Мои курсы (")}{myCourses.length})
             </button>
           </div>
         </header>
@@ -81,7 +81,7 @@ export default function VenusPage() {
 
             <div className="venus-grid">
               {filteredCourses.length === 0 ? (
-                <div className="venus-empty"><Search size={48} /><p>Курсы не найдены</p></div>
+                <div className="venus-empty"><Search size={48} /><p>{tr("Курсы не найдены")}</p></div>
               ) : (
                 filteredCourses.map(c => (
                   <motion.div key={c.id} className="venus-card" whileHover={{ y: -4 }} onClick={() => setSelectedCourse(c.id)}>
@@ -98,7 +98,7 @@ export default function VenusPage() {
                       </div>
                       <div className="venus-card-stats">
                         <span><Star size={14} fill="#f59e0b" color="#f59e0b" /> {c.rating}</span>
-                        <span><Users size={14} /> {c.students.toLocaleString()}</span>
+                        <span><Users size={14} /> {c.students.toLocaleString(locale)}</span>
                         <span><Clock size={14} /> {c.duration}</span>
                       </div>
                       {enrolledCourses.includes(c.id) && (
@@ -108,11 +108,9 @@ export default function VenusPage() {
                         </div>
                       )}
                       <div className="venus-card-footer">
-                        <span className="venus-card-price">₽{c.price.toLocaleString()}</span>
+                        <span className="venus-card-price">₽{c.price.toLocaleString(locale)}</span>
                         {!enrolledCourses.includes(c.id) && (
-                          <button className="venus-enroll-btn" onClick={e => { e.stopPropagation(); enrollCourse(c.id); }}>
-                            Записаться
-                          </button>
+                          <button className="venus-enroll-btn" onClick={e => { e.stopPropagation(); enrollCourse(c.id); }}>{tr("Записаться")}</button>
                         )}
                       </div>
                     </div>
@@ -128,8 +126,8 @@ export default function VenusPage() {
             {myCourses.length === 0 ? (
               <div className="venus-empty">
                 <GraduationCap size={48} />
-                <p>Вы пока не записаны на курсы</p>
-                <button className="venus-enroll-btn" onClick={() => setActiveTab('catalog')}>Перейти в каталог</button>
+                <p>{tr("Вы пока не записаны на курсы")}</p>
+                <button className="venus-enroll-btn" onClick={() => setActiveTab('catalog')}>{tr("Перейти в каталог")}</button>
               </div>
             ) : (
               myCourses.map(c => (
@@ -140,9 +138,9 @@ export default function VenusPage() {
                     <p>{c.instructor}</p>
                     <div className="venus-progress-bar large">
                       <div className="venus-progress-fill" style={{ width: `${getCourseProgress(c.id, c.lessons.length)}%` }} />
-                      <span>{getCourseProgress(c.id, c.lessons.length)}% завершено</span>
+                      <span>{getCourseProgress(c.id, c.lessons.length)}{tr("% завершено")}</span>
                     </div>
-                    <button className="venus-continue-btn">Продолжить обучение</button>
+                    <button className="venus-continue-btn">{tr("Продолжить обучение")}</button>
                   </div>
                 </motion.div>
               ))
@@ -170,14 +168,13 @@ export default function VenusPage() {
                   <p className="venus-modal-desc">{course.description}</p>
                   <div className="venus-card-stats">
                     <span><Star size={14} fill="#f59e0b" color="#f59e0b" /> {course.rating}</span>
-                    <span><Users size={14} /> {course.students.toLocaleString()} студентов</span>
+                    <span><Users size={14} /> {course.students.toLocaleString(locale)}{" " + tr("студентов")}</span>
                     <span><Clock size={14} /> {course.duration}</span>
-                    <span><BookOpen size={14} /> {course.lessons.length} уроков</span>
+                    <span><BookOpen size={14} /> {course.lessons.length}{" " + tr("уроков")}</span>
                   </div>
 
                   {!enrolledCourses.includes(course.id) && (
-                    <button className="venus-enroll-btn full" onClick={() => enrollCourse(course.id)}>
-                      Записаться — ₽{course.price.toLocaleString()}
+                    <button className="venus-enroll-btn full" onClick={() => enrollCourse(course.id)}>{tr("Записаться — ₽")}{course.price.toLocaleString(locale)}
                     </button>
                   )}
 
@@ -188,7 +185,7 @@ export default function VenusPage() {
                     </div>
                   )}
 
-                  <h3 className="venus-program-title">Программа курса</h3>
+                  <h3 className="venus-program-title">{tr("Программа курса")}</h3>
                   <div className="venus-lessons">
                     {course.lessons.map(lesson => {
                       const completed = (completedLessons[course.id] || []).includes(lesson.id);
@@ -205,9 +202,7 @@ export default function VenusPage() {
                             <button
                               className="venus-lesson-complete"
                               onClick={() => markLessonComplete(course.id, lesson.id)}
-                            >
-                              Отметить
-                            </button>
+                            >{tr("Отметить")}</button>
                           )}
                         </div>
                       );

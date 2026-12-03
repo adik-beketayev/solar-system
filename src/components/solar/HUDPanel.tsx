@@ -1,3 +1,4 @@
+import { tr } from '../../i18n';
 import { PLANETS } from '../../data/planets';
 import { useSolarSystemStore } from '../../store';
 import { Pause, Play, Eye, EyeOff, Tag, Gauge } from 'lucide-react';
@@ -20,7 +21,7 @@ export default function HUDPanel({ onNavigate }: HUDPanelProps) {
   return (
     <>
       {/* Bottom planet bar */}
-      <nav className="hud-container hud-bottom" aria-label="Навигация по проектам">
+      <nav className="hud-container hud-bottom" aria-label={tr("Навигация по проектам")}>
         {PLANETS.map((planet) => (
           <button
             key={planet.id}
@@ -50,24 +51,24 @@ export default function HUDPanel({ onNavigate }: HUDPanelProps) {
         <button
           className={`hud-control-btn ${isPaused ? '' : 'active'}`}
           onClick={togglePause}
-          title={isPaused ? 'Возобновить' : 'Пауза'}
-          aria-label={isPaused ? 'Возобновить анимацию' : 'Поставить на паузу'}
+          title={isPaused ? tr("Возобновить") : tr("Пауза")}
+          aria-label={isPaused ? tr("Возобновить анимацию") : tr("Поставить на паузу")}
         >
           {isPaused ? <Play size={16} /> : <Pause size={16} />}
         </button>
         <button
           className={`hud-control-btn ${showLabels ? 'active' : ''}`}
           onClick={toggleLabels}
-          title={showLabels ? 'Скрыть подписи' : 'Показать подписи'}
-          aria-label="Переключить подписи планет"
+          title={showLabels ? tr("Скрыть подписи") : tr("Показать подписи")}
+          aria-label={tr("Переключить подписи планет")}
         >
           <Tag size={16} />
         </button>
         <button
           className={`hud-control-btn ${showOrbits ? 'active' : ''}`}
           onClick={toggleOrbits}
-          title={showOrbits ? 'Скрыть орбиты' : 'Показать орбиты'}
-          aria-label="Переключить орбиты"
+          title={showOrbits ? tr("Скрыть орбиты") : tr("Показать орбиты")}
+          aria-label={tr("Переключить орбиты")}
         >
           {showOrbits ? <Eye size={16} /> : <EyeOff size={16} />}
         </button>
@@ -77,8 +78,8 @@ export default function HUDPanel({ onNavigate }: HUDPanelProps) {
             const idx = speeds.indexOf(speedMultiplier);
             setSpeedMultiplier(speeds[(idx + 1) % speeds.length]);
           }}
-          title="Скорость вращения"
-          aria-label={`Скорость: x${speedMultiplier}`}
+          title={tr("Скорость вращения")}
+          aria-label={tr("Скорость: x{#}", speedMultiplier)}
         >
           <Gauge size={16} />
         </button>

@@ -1,3 +1,4 @@
+import { tr, locale } from '../i18n';
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, ShoppingCart, Heart, Star, SlidersHorizontal, X, Plus, Minus, Trash2, Package } from 'lucide-react';
@@ -8,7 +9,7 @@ import './MercuryPage.css';
 
 export default function MercuryPage() {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('Все');
+  const [category, setCategory] = useState(tr("Все"));
   const [sortBy, setSortBy] = useState('popular');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 30000]);
   const [showCart, setShowCart] = useState(false);
@@ -20,7 +21,7 @@ export default function MercuryPage() {
   const filteredProducts = useMemo(() => {
     let result = PRODUCTS.filter(p => {
       const matchSearch = p.name.toLowerCase().includes(search.toLowerCase());
-      const matchCategory = category === 'Все' || p.category === category;
+      const matchCategory = category === tr("Все") || p.category === category;
       const matchPrice = p.price >= priceRange[0] && p.price <= priceRange[1];
       return matchSearch && matchCategory && matchPrice;
     });
@@ -55,14 +56,14 @@ export default function MercuryPage() {
             <Search size={18} />
             <input
               type="text"
-              placeholder="Поиск товаров..."
+              placeholder={tr("Поиск товаров...")}
               value={search}
               onChange={e => setSearch(e.target.value)}
             />
           </div>
 
           <div className="mercury-header-right">
-            <button className="mercury-icon-btn" onClick={() => setShowCart(true)} aria-label="Корзина">
+            <button className="mercury-icon-btn" onClick={() => setShowCart(true)} aria-label={tr("Корзина")}>
               <ShoppingCart size={20} />
               {cartCount > 0 && <span className="mercury-badge">{cartCount}</span>}
             </button>
@@ -72,7 +73,7 @@ export default function MercuryPage() {
         {/* Toolbar */}
         <div className="mercury-toolbar">
           <div className="mercury-categories">
-            {['Все', ...PRODUCT_CATEGORIES].map(cat => (
+            {[tr("Все"), ...PRODUCT_CATEGORIES].map(cat => (
               <button
                 key={cat}
                 className={`mercury-cat-btn ${category === cat ? 'active' : ''}`}
@@ -84,14 +85,12 @@ export default function MercuryPage() {
           </div>
           <div className="mercury-sort">
             <button className="mercury-filter-btn" onClick={() => setShowFilters(!showFilters)}>
-              <SlidersHorizontal size={16} />
-              Фильтры
-            </button>
+              <SlidersHorizontal size={16} />{tr("Фильтры")}</button>
             <select value={sortBy} onChange={e => setSortBy(e.target.value)} className="mercury-select">
-              <option value="popular">По популярности</option>
-              <option value="price-asc">Сначала дешёвые</option>
-              <option value="price-desc">Сначала дорогие</option>
-              <option value="rating">По рейтингу</option>
+              <option value="popular">{tr("По популярности")}</option>
+              <option value="price-asc">{tr("Сначала дешёвые")}</option>
+              <option value="price-desc">{tr("Сначала дорогие")}</option>
+              <option value="rating">{tr("По рейтингу")}</option>
             </select>
           </div>
         </div>
@@ -106,7 +105,7 @@ export default function MercuryPage() {
               exit={{ height: 0, opacity: 0 }}
             >
               <div className="mercury-price-filter">
-                <label>Цена: ₽{priceRange[0].toLocaleString()} — ₽{priceRange[1].toLocaleString()}</label>
+                <label>{tr("Цена: ₽")}{priceRange[0].toLocaleString(locale)} — ₽{priceRange[1].toLocaleString(locale)}</label>
                 <input
                   type="range" min={0} max={30000} step={500}
                   value={priceRange[1]}
@@ -122,8 +121,8 @@ export default function MercuryPage() {
           {filteredProducts.length === 0 ? (
             <div className="mercury-empty">
               <Search size={48} />
-              <p>Товары не найдены</p>
-              <span>Попробуйте изменить фильтры или поисковый запрос</span>
+              <p>{tr("Товары не найдены")}</p>
+              <span>{tr("Попробуйте изменить фильтры или поисковый запрос")}</span>
             </div>
           ) : (
             filteredProducts.map(product => (
@@ -146,7 +145,7 @@ export default function MercuryPage() {
                   <button
                     className={`mercury-card-fav ${favorites.includes(product.id) ? 'active' : ''}`}
                     onClick={e => { e.stopPropagation(); toggleFavorite(product.id); }}
-                    aria-label="В избранное"
+                    aria-label={tr("В избранное")}
                   >
                     <Heart size={16} fill={favorites.includes(product.id) ? '#ef4444' : 'none'} />
                   </button>
@@ -159,9 +158,9 @@ export default function MercuryPage() {
                     <span className="mercury-card-reviews">({product.reviews})</span>
                   </div>
                   <div className="mercury-card-price">
-                    <span className="mercury-price-current">₽{product.price.toLocaleString()}</span>
+                    <span className="mercury-price-current">₽{product.price.toLocaleString(locale)}</span>
                     {product.oldPrice && (
-                      <span className="mercury-price-old">₽{product.oldPrice.toLocaleString()}</span>
+                      <span className="mercury-price-old">₽{product.oldPrice.toLocaleString(locale)}</span>
                     )}
                   </div>
                   <button
@@ -172,7 +171,7 @@ export default function MercuryPage() {
                     }}
                     disabled={!product.inStock}
                   >
-                    {product.inStock ? 'В корзину' : 'Нет в наличии'}
+                    {product.inStock ? tr("В корзину") : tr("Нет в наличии")}
                   </button>
                 </div>
               </motion.div>
@@ -208,13 +207,13 @@ export default function MercuryPage() {
                     <div className="mercury-card-rating">
                       <Star size={16} fill="#f59e0b" color="#f59e0b" />
                       <span>{selected.rating}</span>
-                      <span className="mercury-card-reviews">({selected.reviews} отзывов)</span>
+                      <span className="mercury-card-reviews">({selected.reviews}{" " + tr("отзывов)")}</span>
                     </div>
                     <p className="mercury-modal-desc">{selected.description}</p>
                     <div className="mercury-card-price" style={{fontSize:'1.5rem'}}>
-                      <span className="mercury-price-current">₽{selected.price.toLocaleString()}</span>
+                      <span className="mercury-price-current">₽{selected.price.toLocaleString(locale)}</span>
                       {selected.oldPrice && (
-                        <span className="mercury-price-old">₽{selected.oldPrice.toLocaleString()}</span>
+                        <span className="mercury-price-old">₽{selected.oldPrice.toLocaleString(locale)}</span>
                       )}
                     </div>
                     <div className="mercury-modal-actions">
@@ -225,7 +224,7 @@ export default function MercuryPage() {
                         disabled={!selected.inStock}
                       >
                         <ShoppingCart size={16} />
-                        {selected.inStock ? 'Добавить в корзину' : 'Нет в наличии'}
+                        {selected.inStock ? tr("Добавить в корзину") : tr("Нет в наличии")}
                       </button>
                       <button
                         className={`mercury-card-fav-lg ${favorites.includes(selected.id) ? 'active' : ''}`}
@@ -260,25 +259,25 @@ export default function MercuryPage() {
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               >
                 <div className="mercury-cart-header">
-                  <h2>Корзина ({cartCount})</h2>
+                  <h2>{tr("Корзина (")}{cartCount})</h2>
                   <button onClick={() => setShowCart(false)}><X size={20} /></button>
                 </div>
 
                 {cartItems.length === 0 ? (
                   <div className="mercury-cart-empty">
                     <ShoppingCart size={48} />
-                    <p>Корзина пуста</p>
-                    <span>Добавьте товары из каталога</span>
+                    <p>{tr("Корзина пуста")}</p>
+                    <span>{tr("Добавьте товары из каталога")}</span>
                   </div>
                 ) : (
                   <>
                     <div className="mercury-cart-items">
                       {cartItems.map(item => (
                         <div key={item.id} className="mercury-cart-item">
-                          <img src={item.image} alt={item.name} />
+                          <img src={PRODUCTS.find(p => p.id === item.id)?.image ?? item.image} alt={PRODUCTS.find(p => p.id === item.id)?.name ?? item.name} />
                           <div className="mercury-cart-item-info">
-                            <h4>{item.name}</h4>
-                            <p>₽{item.price.toLocaleString()}</p>
+                            <h4>{PRODUCTS.find(p => p.id === item.id)?.name ?? item.name}</h4>
+                            <p>₽{item.price.toLocaleString(locale)}</p>
                             <div className="mercury-cart-qty">
                               <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>
                                 <Minus size={14} />
@@ -297,11 +296,11 @@ export default function MercuryPage() {
                     </div>
                     <div className="mercury-cart-footer">
                       <div className="mercury-cart-total">
-                        <span>Итого:</span>
-                        <span>₽{cartTotal.toLocaleString()}</span>
+                        <span>{tr("Итого:")}</span>
+                        <span>₽{cartTotal.toLocaleString(locale)}</span>
                       </div>
-                      <button className="mercury-checkout-btn">Оформить заказ (демо)</button>
-                      <button className="mercury-clear-btn" onClick={clearCart}>Очистить корзину</button>
+                      <button className="mercury-checkout-btn">{tr("Оформить заказ (демо)")}</button>
+                      <button className="mercury-clear-btn" onClick={clearCart}>{tr("Очистить корзину")}</button>
                     </div>
                   </>
                 )}

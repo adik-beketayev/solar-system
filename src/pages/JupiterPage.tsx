@@ -1,3 +1,4 @@
+import { tr } from '../i18n';
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, MessageCircle, Bookmark, Send, Search, UserPlus, Image, Users } from 'lucide-react';
@@ -43,9 +44,9 @@ export default function JupiterPage() {
     const now = new Date();
     const diff = now.getTime() - d.getTime();
     const hours = Math.floor(diff / 3600000);
-    if (hours < 1) return 'только что';
-    if (hours < 24) return `${hours}ч назад`;
-    return `${Math.floor(hours / 24)}д назад`;
+    if (hours < 1) return tr("только что");
+    if (hours < 24) return tr("{#}ч назад", hours);
+    return tr("{#}д назад", Math.floor(hours / 24));
   };
 
   return (
@@ -58,9 +59,9 @@ export default function JupiterPage() {
             <span>Dev<span style={{color:'#ff9800'}}>Connect</span></span>
           </h1>
           <div className="jupiter-tabs">
-            <button className={`jupiter-tab ${tab === 'feed' ? 'active' : ''}`} onClick={() => setTab('feed')}>Лента</button>
-            <button className={`jupiter-tab ${tab === 'explore' ? 'active' : ''}`} onClick={() => setTab('explore')}>Поиск</button>
-            <button className={`jupiter-tab ${tab === 'profile' ? 'active' : ''}`} onClick={() => { setTab('profile'); setSelectedProfile(null); }}>Профиль</button>
+            <button className={`jupiter-tab ${tab === 'feed' ? 'active' : ''}`} onClick={() => setTab('feed')}>{tr("Лента")}</button>
+            <button className={`jupiter-tab ${tab === 'explore' ? 'active' : ''}`} onClick={() => setTab('explore')}>{tr("Поиск")}</button>
+            <button className={`jupiter-tab ${tab === 'profile' ? 'active' : ''}`} onClick={() => { setTab('profile'); setSelectedProfile(null); }}>{tr("Профиль")}</button>
           </div>
         </header>
 
@@ -73,16 +74,15 @@ export default function JupiterPage() {
                 <img src={MY_PROFILE.avatar} alt="" className="jupiter-avatar" />
                 <div className="jupiter-new-post-body">
                   <textarea
-                    placeholder="Что нового в мире кода?"
+                    placeholder={tr("Что нового в мире кода?")}
                     value={newPostText}
                     onChange={e => setNewPostText(e.target.value)}
                     rows={3}
                   />
                   <div className="jupiter-new-post-actions">
-                    <button className="jupiter-attach-btn" aria-label="Прикрепить изображение"><Image size={18} /></button>
+                    <button className="jupiter-attach-btn" aria-label={tr("Прикрепить изображение")}><Image size={18} /></button>
                     <button className="jupiter-post-btn" onClick={handlePost} disabled={!newPostText.trim()}>
-                      <Send size={16} /> Опубликовать
-                    </button>
+                      <Send size={16} />{" " + tr("Опубликовать")}</button>
                   </div>
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function JupiterPage() {
             <div className="jupiter-explore">
               <div className="jupiter-search-bar">
                 <Search size={18} />
-                <input placeholder="Поиск пользователей..." value={search} onChange={e => setSearch(e.target.value)} />
+                <input placeholder={tr("Поиск пользователей...")} value={search} onChange={e => setSearch(e.target.value)} />
               </div>
               <div className="jupiter-user-list">
                 {filteredUsers.map(user => (
@@ -151,7 +151,7 @@ export default function JupiterPage() {
                       <span className="jupiter-user-username">@{user.username}</span>
                       <span className="jupiter-user-bio">{user.bio}</span>
                     </div>
-                    <button className="jupiter-follow-btn"><UserPlus size={16} /> Подписаться</button>
+                    <button className="jupiter-follow-btn"><UserPlus size={16} />{" " + tr("Подписаться")}</button>
                   </div>
                 ))}
               </div>
@@ -174,9 +174,9 @@ export default function JupiterPage() {
                         <span className="jupiter-user-username">@{p.username}</span>
                         <p className="jupiter-profile-bio">{p.bio}</p>
                         <div className="jupiter-profile-stats">
-                          <span><strong>{p.posts + (isMe ? myPosts.length : 0)}</strong> публикаций</span>
-                          <span><strong>{p.followers}</strong> подписчиков</span>
-                          <span><strong>{p.following}</strong> подписок</span>
+                          <span><strong>{p.posts + (isMe ? myPosts.length : 0)}</strong>{" " + tr("публикаций")}</span>
+                          <span><strong>{p.followers}</strong>{" " + tr("подписчиков")}</span>
+                          <span><strong>{p.following}</strong>{" " + tr("подписок")}</span>
                         </div>
                       </div>
                     </div>
@@ -184,8 +184,8 @@ export default function JupiterPage() {
                     <div className="jupiter-profile-posts">
                       {isMe && myPosts.length === 0 && (
                         <div className="jupiter-empty">
-                          <p>У вас пока нет публикаций</p>
-                          <button onClick={() => setTab('feed')}>Создать первый пост</button>
+                          <p>{tr("У вас пока нет публикаций")}</p>
+                          <button onClick={() => setTab('feed')}>{tr("Создать первый пост")}</button>
                         </div>
                       )}
                       {allPosts.filter(post => post.author.id === p.id).map(post => (
@@ -205,7 +205,7 @@ export default function JupiterPage() {
           {/* Sidebar */}
           <aside className="jupiter-sidebar">
             <div className="jupiter-sidebar-card">
-              <h4>Рекомендации</h4>
+              <h4>{tr("Рекомендации")}</h4>
               {USERS.slice(0, 3).map(u => (
                 <div key={u.id} className="jupiter-rec-user" onClick={() => { setSelectedProfile(u.id); setTab('profile'); }}>
                   <img src={u.avatar} alt="" className="jupiter-avatar-sm" />
@@ -217,7 +217,7 @@ export default function JupiterPage() {
               ))}
             </div>
             <div className="jupiter-sidebar-card">
-              <h4>Популярные темы</h4>
+              <h4>{tr("Популярные темы")}</h4>
               <div className="jupiter-tags">
                 {['React', 'TypeScript', 'Node.js', 'Python', 'DevOps', 'UI/UX', 'ML', 'Docker'].map(tag => (
                   <span key={tag} className="jupiter-tag">#{tag}</span>
