@@ -1,8 +1,7 @@
 import { useRef, useMemo, useCallback } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import { Html, Ring } from '@react-three/drei';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { Html } from '@react-three/drei';
 import * as THREE from 'three';
-import { PLANETS } from '../../data/planets';
 import { useSolarSystemStore } from '../../store';
 import type { PlanetData } from '../../types';
 
@@ -80,7 +79,7 @@ export function Planet({ data, onSelect }: PlanetProps) {
     }
   });
 
-  const handlePointerOver = useCallback((e: THREE.Event) => {
+  const handlePointerOver = useCallback((e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
     setHoveredPlanet(data.id);
     document.body.style.cursor = 'pointer';
@@ -91,7 +90,7 @@ export function Planet({ data, onSelect }: PlanetProps) {
     document.body.style.cursor = 'auto';
   }, [setHoveredPlanet]);
 
-  const handleClick = useCallback((e: THREE.Event) => {
+  const handleClick = useCallback((e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
     onSelect(data.id);
   }, [data.id, onSelect]);
@@ -200,17 +199,15 @@ export function OrbitLine({ radius }: { radius: number }) {
   if (!showOrbits) return null;
 
   return (
-    <line>
+    <lineLoop>
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={points.length}
-          array={new Float32Array(points.flatMap(p => [p.x, p.y, p.z]))}
-          itemSize={3}
+          args={[new Float32Array(points.flatMap(p => [p.x, p.y, p.z])), 3]}
         />
       </bufferGeometry>
       <lineBasicMaterial color="#ffffff" transparent opacity={0.08} />
-    </line>
+    </lineLoop>
   );
 }
 
@@ -243,8 +240,8 @@ export function Starfield() {
   return (
     <points ref={starsRef}>
       <bufferGeometry>
-        <bufferAttribute attach="attributes-position" count={positions.length / 3} array={positions} itemSize={3} />
-        <bufferAttribute attach="attributes-size" count={sizes.length} array={sizes} itemSize={1} />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-size" args={[sizes, 1]} />
       </bufferGeometry>
       <pointsMaterial size={0.3} color="#ffffff" transparent opacity={0.8} sizeAttenuation />
     </points>

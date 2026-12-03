@@ -7,7 +7,7 @@ interface HUDPanelProps {
   onPlanetSelect: (id: string) => void;
 }
 
-export default function HUDPanel({ onNavigate, onPlanetSelect }: HUDPanelProps) {
+export default function HUDPanel({ onNavigate }: HUDPanelProps) {
   const {
     isPaused, togglePause,
     speedMultiplier, setSpeedMultiplier,

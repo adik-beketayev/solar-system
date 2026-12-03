@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Heart, MessageCircle, Bookmark, Send, Search, UserPlus, Image, X, MoreHorizontal, Users } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Heart, MessageCircle, Bookmark, Send, Search, UserPlus, Image, Users } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 import { SOCIAL_POSTS, USERS, MY_PROFILE } from '../data/social';
 import { useSocialStore } from '../store';
@@ -11,12 +11,11 @@ export default function JupiterPage() {
   const [search, setSearch] = useState('');
   const [newPostText, setNewPostText] = useState('');
   const [selectedProfile, setSelectedProfile] = useState<number | null>(null);
-  const [commentTexts, setCommentTexts] = useState<Record<number, string>>({});
 
   const { likedPosts, bookmarkedPosts, myPosts, toggleLike, toggleBookmark, addPost } = useSocialStore();
 
   const allPosts = useMemo(() => {
-    const userPosts = myPosts.map((p, i) => ({
+    const userPosts = myPosts.map((p) => ({
       id: p.id,
       author: MY_PROFILE,
       content: p.content,

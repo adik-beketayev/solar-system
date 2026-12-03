@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Code, Smartphone, Server, Brain, Cloud, Shield, ArrowRight, Star, CheckCircle, ChevronDown, Send, Mail, Phone, MapPin, ExternalLink, Building2 } from 'lucide-react';
+import { Code, Smartphone, Server, Brain, Cloud, Shield, ArrowRight, Star, CheckCircle, ChevronDown, Send, Mail, Phone, MapPin, Building2 } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 import { COMPANY_CASES, TEAM_MEMBERS, SERVICES, TESTIMONIALS, TECH_STACK, PROCESS_STEPS, FAQ_ITEMS } from '../data/company';
 import './SaturnPage.css';

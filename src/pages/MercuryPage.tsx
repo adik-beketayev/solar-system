@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, ShoppingCart, Heart, Star, Filter, SlidersHorizontal, X, Plus, Minus, Trash2, ChevronDown, Package } from 'lucide-react';
+import { Search, ShoppingCart, Heart, Star, SlidersHorizontal, X, Plus, Minus, Trash2, Package } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import { useCartStore } from '../store';

@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Star, Clock, Users, BookOpen, ChevronDown, ChevronRight, CheckCircle, Circle, Play, FileText, HelpCircle, X, GraduationCap } from 'lucide-react';
+import { Search, Star, Clock, Users, BookOpen, CheckCircle, Circle, Play, FileText, HelpCircle, X, GraduationCap } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 import { COURSES, COURSE_CATEGORIES, COURSE_LEVELS } from '../data/courses';
 import { useCourseStore } from '../store';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Droplets, Wind, Gauge, Sunrise, Sunset, ThermometerSun, Eye, CloudRain, Cloud, Sun, CloudSnow, CloudLightning, Moon, MapPin, RefreshCw } from 'lucide-react';
+import { Search, Droplets, Wind, Gauge, Sunrise, Sunset, ThermometerSun, Eye, CloudRain, Cloud, Sun, CloudSnow, CloudLightning, Moon, MapPin } from 'lucide-react';
 import PageWrapper from '../components/PageWrapper';
 import { WEATHER_CITIES, AVAILABLE_CITIES } from '../data/weather';
 import { useWeatherStore } from '../store';

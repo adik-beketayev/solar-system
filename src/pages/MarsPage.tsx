@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, TrendingUp, TrendingDown, ShoppingCart, Users, Percent, Search, Bell, Settings, Download, ChevronDown, LayoutDashboard, Package, UserCog, FileText, LogOut } from 'lucide-react';
-import { AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { BarChart3, TrendingUp, TrendingDown, ShoppingCart, Users, Percent, Search, Bell, Settings, Download, ChevronDown, LayoutDashboard, Package, UserCog } from 'lucide-react';
+import { AreaChart, Area, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import PageWrapper from '../components/PageWrapper';
 import { DASHBOARD_KPIS, REVENUE_DATA, SALES_BY_CATEGORY, DASHBOARD_ORDERS, DASHBOARD_USERS, NOTIFICATIONS } from '../data/dashboard';
 import './MarsPage.css';

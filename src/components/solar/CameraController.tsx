@@ -1,16 +1,12 @@
-import { useRef, useEffect, useCallback } from 'react';
-import { useThree, useFrame } from '@react-three/fiber';
+import { useRef, useEffect } from 'react';
+import { useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import * as THREE from 'three';
 import { useSolarSystemStore } from '../../store';
-
-const DEFAULT_POSITION = new THREE.Vector3(25, 18, 30);
-const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
 
 export default function CameraController() {
   const controlsRef = useRef<any>(null);
   const { camera } = useThree();
-  const { selectedPlanet, isAnimating, setIsAnimating, cameraPosition, cameraTarget, setCameraPosition, setCameraTarget } = useSolarSystemStore();
+  const { cameraPosition, cameraTarget, setCameraPosition, setCameraTarget } = useSolarSystemStore();
 
   // Set initial position from store
   useEffect(() => {
