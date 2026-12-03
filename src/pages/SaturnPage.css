@@ -1,0 +1,98 @@
+.saturn-page { min-height: 100vh; }
+.saturn-hero { position: relative; min-height: 90vh; display: flex; align-items: center; padding: 4rem 2rem; overflow: hidden; }
+.saturn-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 20%, rgba(255,213,79,0.08) 0%, transparent 60%), radial-gradient(ellipse at 70% 80%, rgba(99,102,241,0.06) 0%, transparent 60%); }
+.saturn-hero-content { position: relative; max-width: 700px; margin-left: 4rem; }
+.saturn-hero-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 1rem; background: rgba(255,213,79,0.1); border: 1px solid rgba(255,213,79,0.2); border-radius: 20px; font-size: 0.8rem; color: #ffd54f; margin-bottom: 1.5rem; }
+.saturn-hero-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; }
+.saturn-gradient { background: linear-gradient(135deg, #ffd54f, #ff9800); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.saturn-hero-content p { font-size: 1.1rem; color: #8888a8; line-height: 1.7; margin-bottom: 2rem; max-width: 550px; }
+.saturn-hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.saturn-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.75rem 1.5rem; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; text-decoration: none; }
+.saturn-btn.primary { background: linear-gradient(135deg, #ffd54f, #ff9800); color: #1a1a00; }
+.saturn-btn.primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.saturn-btn.secondary { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #e8e8f0; }
+.saturn-btn.secondary:hover { background: rgba(255,255,255,0.1); }
+
+.saturn-section { padding: 4rem 2rem; max-width: 1100px; margin: 0 auto; }
+.saturn-section-label { display: block; font-size: 0.8rem; font-weight: 600; color: #ffd54f; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.5rem; }
+.saturn-section h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 800; margin-bottom: 2rem; }
+
+.saturn-services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.saturn-service-card { padding: 1.5rem; background: rgba(22,22,42,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; transition: all 0.3s; }
+.saturn-service-card:hover { border-color: rgba(255,213,79,0.15); transform: translateY(-2px); }
+.saturn-service-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(255,213,79,0.1); border-radius: 12px; color: #ffd54f; margin-bottom: 1rem; }
+.saturn-service-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+.saturn-service-card p { font-size: 0.85rem; color: #8888a8; line-height: 1.6; }
+
+.saturn-tech-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.saturn-tech-tag { padding: 0.4rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; font-size: 0.85rem; color: #8888a8; transition: all 0.2s; }
+.saturn-tech-tag:hover { color: #ffd54f; border-color: rgba(255,213,79,0.3); background: rgba(255,213,79,0.05); }
+
+.saturn-cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.saturn-case-card { border-radius: 16px; overflow: hidden; background: rgba(22,22,42,0.3); border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: all 0.3s; }
+.saturn-case-card:hover { border-color: rgba(255,213,79,0.2); transform: translateY(-3px); }
+.saturn-case-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.saturn-case-body { padding: 1.25rem; }
+.saturn-case-category { font-size: 0.75rem; font-weight: 600; color: #ffd54f; text-transform: uppercase; letter-spacing: 0.08em; }
+.saturn-case-body h3 { font-size: 1rem; font-weight: 600; margin: 0.5rem 0 0.25rem; }
+.saturn-case-body p { font-size: 0.8rem; color: #555570; }
+.saturn-case-link { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.8rem; color: #ffd54f; margin-top: 0.5rem; }
+
+.saturn-modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.7); display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; overflow-y: auto; }
+.saturn-modal { position: relative; background: #12121a; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; max-width: 640px; width: 100%; }
+.saturn-modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 2; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); border-radius: 50%; color: white; border: none; cursor: pointer; font-size: 1rem; }
+.saturn-modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 20px 20px 0 0; }
+.saturn-modal-body { padding: 1.5rem; }
+.saturn-modal-body h2 { font-size: 1.3rem; margin: 0.5rem 0; }
+.saturn-modal-client { font-size: 0.85rem; color: #555570; margin-bottom: 0.75rem; }
+.saturn-modal-body p { font-size: 0.85rem; color: #8888a8; line-height: 1.6; }
+.saturn-modal-body h4 { font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.saturn-modal-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.saturn-modal-tags span { padding: 0.2rem 0.6rem; background: rgba(255,213,79,0.1); border-radius: 6px; font-size: 0.75rem; color: #ffd54f; }
+.saturn-modal-body ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.saturn-modal-body li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: #b0b0c0; }
+
+.saturn-process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.saturn-process-step { padding: 1.5rem; background: rgba(22,22,42,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; }
+.saturn-process-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #ffd54f, #ff9800); border-radius: 10px; font-size: 1.1rem; font-weight: 800; color: #1a1a00; margin-bottom: 1rem; }
+.saturn-process-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.saturn-process-step p { font-size: 0.8rem; color: #8888a8; line-height: 1.5; }
+
+.saturn-team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.saturn-team-card { text-align: center; padding: 1.5rem; background: rgba(22,22,42,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; }
+.saturn-team-card img { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; }
+.saturn-team-card h3 { font-size: 0.95rem; font-weight: 600; }
+.saturn-team-role { font-size: 0.8rem; color: #ffd54f; }
+.saturn-team-card p { font-size: 0.8rem; color: #8888a8; margin-top: 0.5rem; line-height: 1.5; }
+
+.saturn-testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.saturn-testimonial { padding: 1.5rem; background: rgba(22,22,42,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; }
+.saturn-stars { display: flex; gap: 0.15rem; margin-bottom: 0.75rem; }
+.saturn-testimonial p { font-size: 0.9rem; color: #b0b0c0; line-height: 1.6; font-style: italic; margin-bottom: 1rem; }
+.saturn-testimonial-author strong { display: block; font-size: 0.85rem; }
+.saturn-testimonial-author span { font-size: 0.75rem; color: #555570; }
+
+.saturn-faq { max-width: 640px; display: flex; flex-direction: column; gap: 0.5rem; }
+.saturn-faq-item { background: rgba(22,22,42,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; overflow: hidden; }
+.saturn-faq-item button { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; font-size: 0.9rem; font-weight: 500; color: #e8e8f0; text-align: left; }
+.saturn-faq-item button svg { color: #8888a8; transition: transform 0.3s; flex-shrink: 0; }
+.saturn-faq-item.open button svg { transform: rotate(180deg); }
+.saturn-faq-item p { padding: 0 1.25rem 1rem; font-size: 0.85rem; color: #8888a8; line-height: 1.6; }
+
+.saturn-contact-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; }
+.saturn-form { display: flex; flex-direction: column; gap: 0.75rem; }
+.saturn-form input, .saturn-form textarea { padding: 0.75rem 1rem; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: #e8e8f0; font-size: 0.9rem; outline: none; resize: vertical; }
+.saturn-form input:focus, .saturn-form textarea:focus { border-color: rgba(255,213,79,0.3); }
+.saturn-form input::placeholder, .saturn-form textarea::placeholder { color: #555570; }
+.saturn-form-success { display: flex; align-items: center; gap: 0.4rem; color: #22c55e; font-size: 0.85rem; }
+.saturn-contact-info { display: flex; flex-direction: column; gap: 1rem; padding-top: 1rem; }
+.saturn-contact-item { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: #8888a8; }
+.saturn-contact-item svg { color: #ffd54f; }
+
+.saturn-footer { text-align: center; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; color: #555570; }
+
+@media (max-width: 768px) {
+  .saturn-hero-content { margin-left: 1rem; }
+  .saturn-section { padding: 3rem 1rem; }
+  .saturn-contact-grid { grid-template-columns: 1fr; }
+}

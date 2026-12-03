@@ -1,0 +1,99 @@
+.neptune-page { display: flex; min-height: 100vh; padding-bottom: 90px; }
+
+/* Sidebar */
+.neptune-sidebar { width: 240px; background: #0d0d1a; border-right: 1px solid rgba(255,255,255,0.06); padding: 1rem; display: flex; flex-direction: column; position: fixed; top: 0; bottom: 90px; left: 0; z-index: 80; overflow-y: auto; }
+.neptune-logo { display: flex; align-items: center; gap: 0.5rem; font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; padding-left: 3rem; }
+.neptune-nav { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.neptune-nav-btn { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.75rem; border-radius: 10px; font-size: 0.85rem; font-weight: 500; color: #8888a8; background: none; border: none; cursor: pointer; transition: all 0.2s; }
+.neptune-nav-btn:hover { color: #e8e8f0; background: rgba(255,255,255,0.04); }
+.neptune-nav-btn.active { color: #5c6bc0; background: rgba(92,107,192,0.1); }
+
+.neptune-playlist-list { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.06); }
+.neptune-playlist-item { display: flex; gap: 0.5rem; align-items: center; padding: 0.4rem; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+.neptune-playlist-item:hover { background: rgba(255,255,255,0.04); }
+.neptune-playlist-item img { width: 40px; height: 40px; border-radius: 6px; }
+.neptune-pl-name { display: block; font-size: 0.8rem; font-weight: 500; }
+.neptune-pl-count { font-size: 0.7rem; color: #555570; }
+
+.neptune-now-playing-mini { margin-top: auto; padding: 0.75rem; background: rgba(92,107,192,0.08); border: 1px solid rgba(92,107,192,0.15); border-radius: 12px; display: flex; gap: 0.5rem; align-items: center; }
+.neptune-now-playing-mini img { width: 40px; height: 40px; border-radius: 6px; }
+.neptune-mini-title { display: block; font-size: 0.8rem; font-weight: 500; }
+.neptune-mini-artist { font-size: 0.7rem; color: #555570; }
+
+/* Main */
+.neptune-main { flex: 1; margin-left: 240px; padding: 1.5rem; }
+.neptune-top { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; align-items: center; }
+.neptune-search { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; width: 280px; color: #8888a8; }
+.neptune-search input { flex: 1; background: none; border: none; outline: none; color: #e8e8f0; font-size: 0.9rem; }
+.neptune-search input::placeholder { color: #555570; }
+.neptune-genres { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.neptune-genre-btn { padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; color: #8888a8; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: all 0.2s; }
+.neptune-genre-btn.active { color: #e8e8f0; background: rgba(92,107,192,0.15); border-color: rgba(92,107,192,0.3); }
+
+/* Track List */
+.neptune-track-list { }
+.neptune-track-header { display: flex; align-items: center; padding: 0.5rem 0.75rem; font-size: 0.7rem; color: #555570; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 0.25rem; }
+.neptune-th-num { width: 40px; }
+.neptune-th-title { flex: 2; }
+.neptune-th-album { flex: 1; }
+.neptune-th-dur { width: 60px; text-align: right; }
+.neptune-th-fav { width: 36px; }
+
+.neptune-track-row { display: flex; align-items: center; padding: 0.5rem 0.75rem; border-radius: 8px; cursor: pointer; transition: background 0.2s; }
+.neptune-track-row:hover { background: rgba(255,255,255,0.03); }
+.neptune-track-row.playing { background: rgba(92,107,192,0.08); }
+.neptune-track-num { width: 40px; font-size: 0.85rem; color: #555570; }
+.neptune-track-info { flex: 2; display: flex; gap: 0.6rem; align-items: center; min-width: 0; }
+.neptune-track-cover { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; }
+.neptune-track-title { display: block; font-size: 0.85rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neptune-track-row.playing .neptune-track-title { color: #5c6bc0; }
+.neptune-track-artist { font-size: 0.75rem; color: #555570; }
+.neptune-track-album { flex: 1; font-size: 0.8rem; color: #8888a8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neptune-track-dur { width: 60px; text-align: right; font-size: 0.8rem; color: #8888a8; font-family: 'JetBrains Mono', monospace; }
+.neptune-track-fav { width: 36px; display: flex; align-items: center; justify-content: center; color: #555570; background: none; border: none; cursor: pointer; padding: 0.25rem; border-radius: 4px; }
+.neptune-track-fav.active { color: #5c6bc0; }
+
+.neptune-eq { display: flex; gap: 2px; align-items: flex-end; height: 14px; }
+.neptune-eq span { width: 3px; background: #5c6bc0; border-radius: 1px; animation: eq 0.8s ease infinite alternate; }
+.neptune-eq span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.neptune-eq span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+.neptune-eq span:nth-child(3) { height: 6px; animation-delay: 0.4s; }
+@keyframes eq { to { height: 4px; } }
+
+.neptune-empty { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 4rem; color: #555570; }
+.neptune-empty p { font-size: 1rem; color: #8888a8; }
+
+/* Player Bar */
+.neptune-player { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; height: 88px; display: flex; align-items: center; padding: 0 1.5rem; background: rgba(13,13,26,0.95); backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.06); }
+
+.neptune-player-track { display: flex; align-items: center; gap: 0.75rem; width: 260px; }
+.neptune-player-cover { width: 52px; height: 52px; border-radius: 8px; }
+.neptune-player-title { display: block; font-size: 0.85rem; font-weight: 500; }
+.neptune-player-artist { font-size: 0.75rem; color: #555570; }
+.neptune-player-fav { color: #555570; padding: 0.3rem; background: none; border: none; cursor: pointer; }
+.neptune-player-fav.active { color: #5c6bc0; }
+
+.neptune-player-center { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; max-width: 600px; margin: 0 auto; }
+.neptune-player-controls { display: flex; align-items: center; gap: 0.75rem; }
+.neptune-ctrl { color: #8888a8; background: none; border: none; cursor: pointer; padding: 0.3rem; transition: color 0.2s; }
+.neptune-ctrl:hover { color: #e8e8f0; }
+.neptune-ctrl.active { color: #5c6bc0; }
+.neptune-play-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: #5c6bc0; border-radius: 50%; border: none; cursor: pointer; color: white; transition: all 0.2s; }
+.neptune-play-btn:hover { background: #7986cb; }
+
+.neptune-player-progress { display: flex; align-items: center; gap: 0.5rem; width: 100%; }
+.neptune-time { font-size: 0.7rem; color: #555570; font-family: 'JetBrains Mono', monospace; min-width: 36px; }
+.neptune-progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; cursor: pointer; position: relative; }
+.neptune-progress-fill { height: 100%; background: #5c6bc0; border-radius: 2px; transition: width 0.3s linear; }
+.neptune-progress-bar:hover .neptune-progress-fill { background: #7986cb; }
+
+.neptune-player-right { display: flex; align-items: center; gap: 0.5rem; width: 180px; justify-content: flex-end; }
+.neptune-volume { width: 80px; accent-color: #5c6bc0; }
+
+@media (max-width: 768px) {
+  .neptune-sidebar { display: none; }
+  .neptune-main { margin-left: 0; }
+  .neptune-player-track { width: auto; }
+  .neptune-player-right { display: none; }
+  .neptune-track-album { display: none; }
+}

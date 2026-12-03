@@ -1,0 +1,54 @@
+.uranus-page { max-width: 640px; margin: 0 auto; padding: 4rem 1.5rem 2rem; min-height: 100vh; }
+.uranus-demo-badge { display: flex; align-items: center; justify-content: center; gap: 0.4rem; padding: 0.5rem; background: rgba(128,222,234,0.08); border: 1px solid rgba(128,222,234,0.15); border-radius: 10px; font-size: 0.75rem; color: #80deea; margin-bottom: 1.5rem; text-align: center; }
+
+.uranus-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.uranus-location { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 600; cursor: pointer; padding: 0.5rem 0.75rem; border-radius: 10px; transition: background 0.2s; }
+.uranus-location:hover { background: rgba(255,255,255,0.05); }
+.uranus-header-right { display: flex; gap: 0.5rem; }
+.uranus-unit-btn { padding: 0.4rem 0.8rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; color: #80deea; font-size: 0.8rem; font-weight: 500; cursor: pointer; }
+
+.uranus-search-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.6); display: flex; justify-content: center; padding-top: 8rem; }
+.uranus-search-modal { width: 400px; max-width: 90vw; background: #14202e; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; max-height: 400px; }
+.uranus-search-input { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: #8888a8; }
+.uranus-search-input input { flex: 1; background: none; border: none; outline: none; color: #e8e8f0; font-size: 0.95rem; }
+.uranus-search-input input::placeholder { color: #555570; }
+.uranus-city-list { padding: 0.5rem; max-height: 300px; overflow-y: auto; }
+.uranus-city-btn { width: 100%; display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.9rem; color: #8888a8; background: none; border: none; cursor: pointer; transition: all 0.2s; }
+.uranus-city-btn:hover { background: rgba(255,255,255,0.05); color: #e8e8f0; }
+.uranus-city-btn.active { color: #80deea; background: rgba(128,222,234,0.1); }
+.uranus-no-results { padding: 1rem; text-align: center; color: #555570; font-size: 0.85rem; }
+
+.uranus-main { text-align: center; margin-bottom: 2rem; }
+.uranus-current { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.uranus-icon { margin-bottom: 0.5rem; }
+.uranus-temp { font-size: 4rem; font-weight: 200; letter-spacing: -0.02em; }
+.uranus-desc { font-size: 1.1rem; color: #b0b0c0; }
+.uranus-feels { font-size: 0.85rem; color: #555570; }
+
+.uranus-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+.uranus-stat-card { display: flex; gap: 0.75rem; align-items: center; padding: 1rem; background: rgba(20,32,46,0.8); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; }
+.uranus-stat-label { display: block; font-size: 0.75rem; color: #8888a8; }
+.uranus-stat-value { display: block; font-size: 1rem; font-weight: 600; }
+
+.uranus-sun-card { display: flex; align-items: center; padding: 1rem 1.5rem; background: rgba(20,32,46,0.8); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; margin-bottom: 1.5rem; }
+.uranus-sun-item { display: flex; align-items: center; gap: 0.75rem; flex: 1; }
+.uranus-sun-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.08); margin: 0 1rem; }
+
+.uranus-section { margin-bottom: 1.5rem; }
+.uranus-section h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; }
+
+.uranus-hourly { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: none; }
+.uranus-hourly::-webkit-scrollbar { display: none; }
+.uranus-hour-card { flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 0.75rem; background: rgba(20,32,46,0.8); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+.uranus-hour-time { font-size: 0.75rem; color: #8888a8; }
+.uranus-hour-temp { font-size: 0.9rem; font-weight: 600; }
+
+.uranus-weekly { display: flex; flex-direction: column; gap: 0.4rem; }
+.uranus-day-card { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; background: rgba(20,32,46,0.8); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+.uranus-day-name { width: 32px; font-size: 0.85rem; font-weight: 500; }
+.uranus-day-desc { flex: 1; font-size: 0.8rem; color: #8888a8; }
+.uranus-day-temps { display: flex; align-items: center; gap: 0.5rem; }
+.uranus-temp-max { font-size: 0.85rem; font-weight: 600; min-width: 36px; text-align: right; }
+.uranus-temp-min { font-size: 0.85rem; color: #555570; min-width: 36px; }
+.uranus-temp-bar { width: 60px; height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.uranus-temp-bar-fill { height: 100%; background: linear-gradient(90deg, #80deea, #42a5f5); border-radius: 2px; }

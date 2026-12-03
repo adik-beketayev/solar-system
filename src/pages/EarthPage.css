@@ -1,0 +1,72 @@
+.earth-page { min-height: 100vh; }
+.earth-hero { position: relative; height: 70vh; min-height: 400px; background-size: cover; background-position: center; display: flex; align-items: flex-end; }
+.earth-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, #08080f 0%, rgba(8,8,15,0.6) 50%, rgba(8,8,15,0.3) 100%); }
+.earth-hero-content { position: relative; z-index: 1; padding: 3rem 2rem; max-width: 600px; }
+.earth-hero-content h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 0.75rem; }
+.earth-hero-desc { font-size: 0.9rem; color: #b0b0c0; line-height: 1.6; margin-bottom: 1rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.earth-hero-meta { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: #8888a8; margin-bottom: 1.25rem; }
+.earth-hero-meta span { display: flex; align-items: center; gap: 0.3rem; }
+.earth-hero-actions { display: flex; gap: 0.75rem; }
+.earth-play-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; background: linear-gradient(135deg, #4fc3f7, #0288d1); border: none; border-radius: 12px; color: white; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.earth-play-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.earth-info-btn { padding: 0.75rem 1.5rem; background: rgba(255,255,255,0.1); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; color: white; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+.earth-info-btn:hover { background: rgba(255,255,255,0.15); }
+
+.earth-toolbar { padding: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.earth-search { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; width: 280px; }
+.earth-search input { flex: 1; background: none; border: none; outline: none; color: #e8e8f0; font-size: 0.9rem; }
+.earth-search input::placeholder { color: #555570; }
+.earth-genres { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.earth-genre-btn { padding: 0.35rem 0.8rem; border-radius: 8px; font-size: 0.8rem; color: #8888a8; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: all 0.2s; }
+.earth-genre-btn.active { color: #e8e8f0; background: rgba(79,195,247,0.15); border-color: rgba(79,195,247,0.3); }
+
+.earth-section { padding: 1rem 2rem 2rem; }
+.earth-section-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; color: #e8e8f0; }
+.earth-carousel-wrap { position: relative; }
+.earth-carousel { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5rem; scrollbar-width: none; }
+.earth-carousel::-webkit-scrollbar { display: none; }
+.earth-scroll-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(8,8,15,0.8); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; color: white; cursor: pointer; }
+.earth-scroll-btn.left { left: -12px; }
+.earth-scroll-btn.right { right: -12px; }
+
+.earth-poster-card { flex: 0 0 180px; scroll-snap-align: start; position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; background: rgba(22,22,42,0.5); border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s; }
+.earth-poster-card.small { flex: 0 0 140px; }
+.earth-poster-card img { width: 100%; aspect-ratio: 2/3; object-fit: cover; }
+.earth-poster-info { padding: 0.5rem 0.6rem; }
+.earth-poster-info h4 { font-size: 0.8rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.earth-poster-info span { font-size: 0.7rem; color: #8888a8; display: flex; align-items: center; gap: 0.25rem; }
+.earth-poster-fav { position: absolute; top: 0.5rem; right: 0.5rem; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); border-radius: 50%; border: none; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
+.earth-poster-card:hover .earth-poster-fav { opacity: 1; }
+
+/* Modal */
+.earth-modal-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.8); display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; overflow-y: auto; }
+.earth-modal { position: relative; background: #0f0f18; border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; max-width: 720px; width: 100%; overflow: hidden; }
+.earth-modal-close { position: absolute; top: 1rem; right: 1rem; z-index: 5; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.6); border-radius: 50%; color: white; border: none; cursor: pointer; }
+.earth-modal-backdrop { height: 200px; background-size: cover; background-position: center; position: relative; }
+.earth-modal-backdrop-overlay { position: absolute; inset: 0; background: linear-gradient(to top, #0f0f18, transparent); }
+.earth-modal-content { display: flex; gap: 1.5rem; padding: 0 1.5rem 1.5rem; margin-top: -3rem; position: relative; z-index: 1; }
+.earth-modal-poster img { width: 140px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+.earth-modal-info { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.earth-modal-info h2 { font-size: 1.5rem; font-weight: 700; }
+.earth-modal-genres { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.earth-modal-genre { padding: 0.2rem 0.6rem; background: rgba(79,195,247,0.1); border: 1px solid rgba(79,195,247,0.2); border-radius: 6px; font-size: 0.75rem; color: #4fc3f7; }
+.earth-modal-desc { font-size: 0.85rem; color: #8888a8; line-height: 1.6; }
+.earth-modal-crew { font-size: 0.8rem; color: #8888a8; }
+.earth-modal-crew strong { color: #e8e8f0; }
+.earth-modal-actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.earth-fav-btn { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: #8888a8; cursor: pointer; transition: all 0.2s; }
+.earth-fav-btn.active { color: #ef4444; border-color: rgba(239,68,68,0.3); }
+
+/* Player */
+.earth-player-overlay { position: fixed; inset: 0; z-index: 300; background: #000; display: flex; align-items: center; justify-content: center; }
+.earth-player-close { position: absolute; top: 1.5rem; right: 1.5rem; z-index: 5; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.1); border-radius: 50%; color: white; border: none; cursor: pointer; }
+.earth-player { width: 100%; max-width: 960px; aspect-ratio: 16/9; }
+.earth-player-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; color: #8888a8; background: rgba(255,255,255,0.02); border-radius: 12px; }
+.earth-player-placeholder h3 { font-size: 1.25rem; color: #e8e8f0; }
+
+@media (max-width: 768px) {
+  .earth-hero { height: 50vh; }
+  .earth-modal-content { flex-direction: column; }
+  .earth-modal-poster img { width: 100px; }
+  .earth-section { padding: 1rem; }
+}
